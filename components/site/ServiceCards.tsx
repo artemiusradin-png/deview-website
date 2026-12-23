@@ -13,7 +13,7 @@ export function ServiceCards({ except }: { except?: string }) {
       {NAV_ALL_SERVICES.filter((service) => service.id !== except).map((service) => (
         <li key={service.id} id={service.id}>
           <Link href={`/en${service.href}`}>
-            <span className={styles.image} data-wipe=""><Image src={SERVICE_VISUALS[service.id]?.image ?? "/images/services/web-jetfans-en.webp"} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 480px" /></span>
+            <span className={styles.image} data-wipe=""><Image src={SERVICE_VISUALS[service.id]?.image ?? "/images/marketing/film-set.webp"} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 480px" /></span>
             <h3><T>{service.name}</T> <Arrow /></h3>
             <p><T>{service.title}</T></p>
           </Link>

@@ -37,7 +37,7 @@ const publicEnglishPaths = [
   "/resources/ai-security-checklist",
   "/resources/loan-management-system-checklist",
   "/services",
-  "/services/web",
+  "/marketing",
   "/stack",
   "/use-cases",
   "/what-makes-it-enterprise",

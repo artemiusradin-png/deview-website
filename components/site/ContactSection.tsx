@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { SITE_INQUIRY_EMAIL, buildInquiryMailto } from "@/lib/site-contact";
+import { SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
 import { useLocaleContext } from "@/lib/i18n/locale-context";
-import { getAttributionContext } from "@/lib/analytics/events";
 import { Arrow } from "./ui";
+import { useInquiry } from "./useInquiry";
 import styles from "./contact.module.css";
 
 const NEXT_STEPS = [
@@ -16,42 +15,7 @@ const NEXT_STEPS = [
 /** The inquiry form and next steps that close every page. Posts to /api/contact. */
 export function ContactSection() {
   const { tx } = useLocaleContext();
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [emailDraft, setEmailDraft] = useState<string | null>(null);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (status === "sending") return;
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const text = (name: string) => String(data.get(name) ?? "").trim();
-    const inquiry = {
-      name: text("name"),
-      email: text("email"),
-      company: text("company"),
-      details: text("details"),
-      honeypot: String(data.get("company_website") ?? ""),
-    };
-    setStatus("sending");
-    setEmailDraft(null);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...inquiry, attribution: getAttributionContext() }),
-      });
-      const result = await response.json().catch(() => null);
-      if (response.ok && result?.ok) {
-        setStatus("success");
-        form.reset();
-        return;
-      }
-    } catch {
-      // Fall through to the email fallback below.
-    }
-    setEmailDraft(buildInquiryMailto(inquiry));
-    setStatus("error");
-  }
+  const { status, emailDraft, submit } = useInquiry();
 
   return (
     <section id="contact-form" className={styles.section} aria-labelledby="contact-form-title">
