@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://deviewai.com";
-export const DEFAULT_TITLE = "Deview | Software Development Company in Hong Kong: Custom Software, AI & Cloud";
+export const DEFAULT_TITLE = "Deview | Custom Software Development Company: AI, Data & Cloud";
 export const DEFAULT_DESCRIPTION =
   "Custom software development for financial and industrial companies: digital product engineering, AI/ML engineering, data engineering, cloud and DevOps, and enterprise platforms, from a team with 15+ years of enterprise delivery.";
 

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { T } from "@/lib/i18n/locale-context";
 import styles from "./capability-diagram.module.css";
 
 const YELLOW = "#ffc933";
@@ -12,7 +13,7 @@ const drawings: Record<string, ReactNode> = {
   "01": (
     <>
       <text x="24" y="52" className={styles.diagramMedium}>
-        Where the time goes.
+        <T>Where the time goes.</T>
       </text>
       <g stroke="currentColor" strokeWidth="1.5">
         <rect x="24" y="120" width="96" height="70" />
@@ -35,20 +36,20 @@ const drawings: Record<string, ReactNode> = {
       </g>
       <g className={styles.diagramLabel} textAnchor="middle">
         <text x="72" y="160">
-          Intake
+          <T>Intake</T>
         </text>
         <text x="212" y="160">
-          Check
+          <T>Check</T>
         </text>
         <text x="352" y="160">
-          Approve
+          <T>Approve</T>
         </text>
         <text x="492" y="160">
-          File
+          <T>File</T>
         </text>
       </g>
       <text x="300" y="248" className={styles.serviceLabel}>
-        The costliest step
+        <T>The costliest step</T>
       </text>
     </>
   ),
@@ -70,20 +71,20 @@ const drawings: Record<string, ReactNode> = {
         <path d="M180 260c8-12 13 5 21-4s13 9 21-1 12 6 18 0" />
       </g>
       <text x="174" y="66" className={styles.diagramMedium}>
-        Scope
+        <T>Scope</T>
       </text>
       <g className={styles.diagramLabel}>
         <text x="204" y="104">
-          Inputs
+          <T>Inputs</T>
         </text>
         <text x="204" y="140">
-          Outputs
+          <T>Outputs</T>
         </text>
         <text x="204" y="176">
-          Integrations
+          <T>Integrations</T>
         </text>
         <text x="204" y="212">
-          Success criteria
+          <T>Success criteria</T>
         </text>
       </g>
       <circle
@@ -96,10 +97,10 @@ const drawings: Record<string, ReactNode> = {
       />
       <g className={styles.serviceLabel} textAnchor="middle">
         <text x="414" y="243">
-          Fixed
+          <T>Fixed</T>
         </text>
         <text x="414" y="262">
-          price
+          <T>price</T>
         </text>
       </g>
     </>
@@ -141,13 +142,13 @@ const drawings: Record<string, ReactNode> = {
       </g>
       <g className={styles.diagramLabel}>
         <text x="40" y="72">
-          Sprint 1
+          <T>Sprint 1</T>
         </text>
         <text x="224" y="72">
-          Sprint 2
+          <T>Sprint 2</T>
         </text>
         <text x="408" y="72">
-          Sprint 3
+          <T>Sprint 3</T>
         </text>
       </g>
       <text
@@ -156,7 +157,7 @@ const drawings: Record<string, ReactNode> = {
         textAnchor="middle"
         className={styles.serviceLabel}
       >
-        Tested on your real data
+        <T>Tested on your real data</T>
       </text>
     </>
   ),
@@ -191,19 +192,19 @@ const drawings: Record<string, ReactNode> = {
       />
       <g className={styles.diagramLabel}>
         <text x="228" y="56">
-          Your environment
+          <T>Your environment</T>
         </text>
         <text x="248" y="120">
-          Your system, live
+          <T>Your system, live</T>
         </text>
         <text x="430" y="114">
-          Docs
+          <T>Docs</T>
         </text>
         <text x="352" y="252">
-          Your team, trained
+          <T>Your team, trained</T>
         </text>
         <text x="30" y="216">
-          Yours to keep
+          <T>Yours to keep</T>
         </text>
       </g>
     </>

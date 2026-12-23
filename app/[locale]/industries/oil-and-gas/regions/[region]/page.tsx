@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SubpageNav } from "@/components/SubpageNav";
@@ -148,7 +148,7 @@ export default async function RegionalHubPage({ params }: PageProps) {
                 Discuss a Regional System <span>↗</span>
               </Link>
               <Link
-                href={`/${locale}/industries/oil-and-gas#dof-heading`}
+                href={`/${locale}/industries/oil-and-gas#how-we-help`}
                 className={styles.secondaryBtn}
               >
                 Explore Deview DOF Platform

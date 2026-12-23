@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LEGAL_ENTITY } from "@/lib/site-contact";
 import {

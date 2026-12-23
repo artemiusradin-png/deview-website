@@ -1,0 +1,23 @@
+.hero { display: flex; flex-direction: column; justify-content: space-between; gap: 72px; min-height: 380px; margin: 20px var(--gutter) 0; padding: 72px 40px 56px calc(var(--col) / 2); border-radius: 7px; background: #f6f5f1; color: #171207; }
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.filters label { color: #5f5a50; font-size: 14px; }
+.filters :is(select, input) { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 0; border: 0; border-bottom: 1px solid #171207; border-radius: 0; background: transparent; color: #171207; font: inherit; font-size: 17px; }
+.shell { margin-inline: calc(var(--gutter) + var(--col)) var(--gutter); padding-top: 40px; }
+.status { display: flex; align-items: center; gap: 20px; min-height: 44px; margin-bottom: 20px; color: #5f5a50; font-size: 15px; }
+.status p { margin: 0; }
+.status button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: #171207; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 56px 24px; margin: 0; padding: 0; list-style: none; }
+.grid li { position: relative; grid-column: span 2; }
+/* Wide card on alternating sides, then a row of three. */
+.grid[data-filtered="false"] li:is(:nth-child(10n + 1), :nth-child(10n + 7)) { grid-column: span 4; }
+.grid[data-filtered="true"] li { grid-column: span 3; }
+.logo { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; height: 48px; padding: 0 14px; border-radius: 8px; background: #fff; pointer-events: none; }
+.logo[data-dark="true"] { background: #171207; }
+.logo img { width: auto; height: auto; max-width: 110px; max-height: 26px; }
+.empty { padding: 48px 0 96px; }
+@media (max-width: 1000px) {
+  .hero { margin: 12px 12px 0; padding: 48px 24px 36px; gap: 48px; min-height: 0; }
+  .filters { grid-template-columns: 1fr; gap: 18px; }
+  .grid li, .grid[data-filtered] li:nth-child(n) { grid-column: span 3; }
+}
+@media (max-width: 640px) { .grid { gap: 44px 0; } .grid li, .grid[data-filtered] li:nth-child(n) { grid-column: 1 / -1; } }

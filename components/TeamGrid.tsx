@@ -43,7 +43,7 @@ export function TeamGrid({
   people?: readonly Person[];
   label?: string;
 }) {
-  const { dict } = useLocaleContext();
+  const { dict, tx } = useLocaleContext();
   const { team } = dict.aboutPage;
   const leadName = `${dict.leadership.firstName} ${dict.leadership.lastName}`;
   const members = (people ?? team.members).filter((member) => member.name);
@@ -52,7 +52,7 @@ export function TeamGrid({
     <ul
       className={styles.grid}
       data-variant={variant}
-      aria-label={label}
+      aria-label={tx(label)}
     >
       {members.map((member, index) => {
         const crop = member.photo ? PORTRAIT_CROPS[member.photo] : undefined;

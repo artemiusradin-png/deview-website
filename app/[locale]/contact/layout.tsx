@@ -1,12 +1,10 @@
-import { withSocialMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/i18n/server";
 import type { ReactNode } from "react";
 
-export const metadata: Metadata = withSocialMetadata({
+export const generateMetadata = pageMetadata("/contact", {
   title: "Start a Project | Deview",
   description:
     "Describe the workflow you want to automate or the cost you want to reduce: we reply with a specific, scoped recommendation.",
-  alternates: { canonical: "/en/contact" },
 });
 
 export default function ContactLayout({ children }: { children: ReactNode }) {

@@ -16,7 +16,7 @@ export function LmsCostContent() {
           {/* Article Header */}
           <header className="mb-10">
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#ffc933]">
+              <span className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#806000]">
                 LENDING ARCHITECTURE
               </span>
               <span className="text-xs text-[var(--white-30)]">&middot;</span>
@@ -76,15 +76,15 @@ export function LmsCostContent() {
               </h2>
               <ul className="space-y-3 text-sm text-[var(--white-80)]">
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#ffc933] font-bold">1.</span>
+                  <span className="text-[#806000] font-bold">1.</span>
                   <span><strong>Targeted MVP (Single-Tenant Core):</strong> \$45,000 – \$75,000 USD (Delivered in 4 to 8 weeks). Covers borrower intake, automated bank statement OCR, underwriting review, and repayment schedules.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#ffc933] font-bold">2.</span>
+                  <span className="text-[#806000] font-bold">2.</span>
                   <span><strong>Full Enterprise Suite (Multi-Tenant / Private Debt):</strong> \$85,000 – \$160,000 USD (Delivered in 8 to 14 weeks). Adds cross-company exposure search, multi-currency ledgers, eKYC integration, and automated regulatory reporting (HKMA/Cap. 163, MAS TRM).</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#ffc933] font-bold">3.</span>
+                  <span className="text-[#806000] font-bold">3.</span>
                   <span><strong>Total Cost of Ownership vs SaaS:</strong> Commercial banking SaaS (e.g. nCino, Mambu, Q2) typically costs \$150k–\$400k/year in recurring user seat licenses, plus \$100k+ in implementation fees and rigid product lock-in. A bespoke platform reaches break-even in 10 to 14 months.</span>
                 </li>
               </ul>
@@ -104,7 +104,7 @@ export function LmsCostContent() {
                 <h3 className="text-xl font-medium text-[var(--white-100)]">
                   Module 1: Borrower Self-Service Intake &amp; eKYC
                 </h3>
-                <span className="font-mono text-xs text-[#ffc933]">\$15,000 – \$28,000</span>
+                <span className="font-mono text-xs text-[#806000]">\$15,000 – \$28,000</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed">
                 The customer-facing portal where applicants submit loan requests, upload identity cards (HKID, passports) and company registration certificates, and complete identity liveness verification.
@@ -123,7 +123,7 @@ export function LmsCostContent() {
                 <h3 className="text-xl font-medium text-[var(--white-100)]">
                   Module 2: AI Document Processing &amp; Bank Statement IDP
                 </h3>
-                <span className="font-mono text-xs text-[#ffc933]">\$20,000 – \$38,000</span>
+                <span className="font-mono text-xs text-[#806000]">\$20,000 – \$38,000</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed">
                 The intelligent ingestion engine. Rather than having credit analysts manually type transaction lines from 6 months of bank PDFs, an AI-powered Intelligent Document Processing (IDP) pipeline extracts transactions, flags anomalies, and calculates net cash flows instantly.
@@ -142,7 +142,7 @@ export function LmsCostContent() {
                 <h3 className="text-xl font-medium text-[var(--white-100)]">
                   Module 3: Credit Decisioning Engine &amp; Exposure Search
                 </h3>
-                <span className="font-mono text-xs text-[#ffc933]">\$22,000 – \$42,000</span>
+                <span className="font-mono text-xs text-[#806000]">\$22,000 – \$42,000</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed">
                 The core analytical workbench where underwriters review dossiers, apply lender-specific scorecards, and check exposure across sister lending entities or credit bureaus.
@@ -161,7 +161,7 @@ export function LmsCostContent() {
                 <h3 className="text-xl font-medium text-[var(--white-100)]">
                   Module 4: Servicing Ledger, Interest Accrual &amp; Collections
                 </h3>
-                <span className="font-mono text-xs text-[#ffc933]">\$28,000 – \$52,000</span>
+                <span className="font-mono text-xs text-[#806000]">\$28,000 – \$52,000</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed">
                 The financial backbone that governs the active loan lifecycle: generating repayment schedules, tracking inbound bank reconciliations, calculating early settlement penalties, and enforcing delinquency escalation.
@@ -186,7 +186,7 @@ export function LmsCostContent() {
 
             <div className="grid gap-4 sm:grid-cols-3 pt-2">
               <div className="border border-[var(--white-15)] bg-[var(--surface)] p-5">
-                <span className="font-mono text-xs text-[#ffc933]">01 / LICENSING RIGIDITY</span>
+                <span className="font-mono text-xs text-[#806000]">01 / LICENSING RIGIDITY</span>
                 <h4 className="mt-2 text-sm font-medium text-[var(--white-100)]">Regulatory Mismatch</h4>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
                   Global SaaS lacks native support for localized money lender requirements (e.g. Hong Kong Cap. 163 statutory note of loans or Singapore MAS TRM access controls).
@@ -194,7 +194,7 @@ export function LmsCostContent() {
               </div>
 
               <div className="border border-[var(--white-15)] bg-[var(--surface)] p-5">
-                <span className="font-mono text-xs text-[#ffc933]">02 / DATA ENCLAVES</span>
+                <span className="font-mono text-xs text-[#806000]">02 / DATA ENCLAVES</span>
                 <h4 className="mt-2 text-sm font-medium text-[var(--white-100)]">Multi-Tenant Exposure</h4>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
                   Lending groups operating multiple subsidiaries need a single view of aggregate borrower risk without blending separate legal entity books.
@@ -202,7 +202,7 @@ export function LmsCostContent() {
               </div>
 
               <div className="border border-[var(--white-15)] bg-[var(--surface)] p-5">
-                <span className="font-mono text-xs text-[#ffc933]">03 / COMPOUNDING COST</span>
+                <span className="font-mono text-xs text-[#806000]">03 / COMPOUNDING COST</span>
                 <h4 className="mt-2 text-sm font-medium text-[var(--white-100)]">Per-Seat Tax</h4>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
                   SaaS pricing scales aggressively as loan volume or underwriter counts grow, creating an ongoing operational tax of hundreds of thousands of dollars.

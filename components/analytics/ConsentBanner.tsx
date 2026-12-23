@@ -1,13 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { Cookie } from "lucide-react";
 import {
   getAnalyticsConsentState,
   setAnalyticsConsent,
   type ConsentState,
 } from "@/lib/analytics/events";
+import { useLocaleContext } from "@/lib/i18n/locale-context";
 import styles from "./ConsentBanner.module.css";
 
 const CONSENT_CHANGE_EVENT = "deview_consent_change";
@@ -32,6 +33,7 @@ function getServerSnapshot(): ConsentState {
 }
 
 export function ConsentBanner() {
+  const { tx } = useLocaleContext();
   const consentState = useSyncExternalStore(
     subscribe,
     getConsentSnapshot,
@@ -69,20 +71,16 @@ export function ConsentBanner() {
         </div>
 
         <div>
-          <p className={styles.eyebrow}>Privacy, by design</p>
-          <h2 id="consent-title" className={styles.title}>
-            A small cookie. No trail.
-          </h2>
+          <p className={styles.eyebrow}>{tx("Privacy, by design")}</p>
+          <h2 id="consent-title" className={styles.title}>{tx("A small cookie. No trail.")}</h2>
         </div>
       </div>
 
       <p id="consent-description" className={styles.description}>
-        We use cookies to understand how our technical guides are read and to improve site performance.
-        We never run ads or track you across the web. Review our{" "}
+        {tx("We use cookies to understand how our site is read and to improve it. We never run ads or track you across the web.")}{" "}
         <Link href="/en/privacy" className={styles.privacyLink}>
-          Privacy Policy
-        </Link>{" "}
-        for full details.
+          {tx("Privacy Policy")}
+        </Link>
       </p>
 
       <div className={styles.actions}>
@@ -91,14 +89,14 @@ export function ConsentBanner() {
           onClick={handleDecline}
           className={`${styles.button} ${styles.secondaryButton}`}
         >
-          Essential only
+          {tx("Essential only")}
         </button>
         <button
           type="button"
           onClick={handleAccept}
           className={`${styles.button} ${styles.primaryButton}`}
         >
-          Accept
+          {tx("Accept")}
         </button>
       </div>
     </aside>

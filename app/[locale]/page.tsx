@@ -1,10 +1,11 @@
-import { withSocialMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/seo";
+import { pageMetadata } from "@/lib/i18n/server";
 import { LEGAL_ENTITY, SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
 import { HomeContent } from "./home-content";
 
-export const metadata: Metadata = withSocialMetadata({
-  alternates: { canonical: "/en" },
+export const generateMetadata = pageMetadata("", {
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
 });
 
 const SITE_URL = "https://deviewai.com";

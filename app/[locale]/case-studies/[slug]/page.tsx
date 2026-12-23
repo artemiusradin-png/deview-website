@@ -1,12 +1,29 @@
-import { withSocialMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { CaseStudyDetail } from "@/components/CaseStudyDetail";
+import { CaseCards, DarkPanel, SplitHero } from "@/components/site/modules";
+import page from "@/components/site/page.module.css";
+import { Arrow } from "@/components/site/ui";
+import { caseCards, caseImage } from "@/lib/case-cards";
 import { LENDING_PROJECTS, PRODUCTION_CASES, getProductionCase } from "@/lib/case-studies";
-import "../case-studies.css";
+import { getTx, localizedMetadata } from "@/lib/i18n/server";
+import { translateDeep } from "@/lib/i18n/translate";
+import { en } from "@/lib/i18n/dict-en";
+import styles from "./case-page.module.css";
+
+/** Case studies shown at the foot of each one. */
+const RELATED: Record<string, string[]> = {
+  agroplatforma: ["storepilot", "jetfans", "enerquest"],
+  "covenant-desk": ["senior-care-documentation", "agroplatforma", "enerquest"],
+  "senior-care-documentation": ["covenant-desk", "fizkultura", "agroplatforma"],
+  storepilot: ["fizkultura", "agroplatforma", "jetfans"],
+  jetfans: ["nextair", "covenant-desk", "enerquest"],
+  nextair: ["jetfans", "storepilot", "agroplatforma"],
+  fizkultura: ["storepilot", "senior-care-documentation", "covenant-desk"],
+  enerquest: ["jetfans", "covenant-desk", "agroplatforma"],
+};
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -16,59 +33,138 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const project = getProductionCase(slug);
   if (!project) return { robots: { index: false, follow: false } };
-  return withSocialMetadata({
-    title: `${project.company} Case Study | Deview`,
+  const tx = getTx(locale);
+  return localizedMetadata(locale, `/case-studies/${project.slug}`, {
+    title: `${tx(project.company)} ${tx("Case Study")} | Deview`,
     description: project.content.headline,
-    alternates: { canonical: `/en/case-studies/${project.slug}` },
-    openGraph: { title: project.content.headline, description: project.content.solution, url: `/en/case-studies/${project.slug}`, type: "article" },
+    openGraph: { title: tx(project.content.headline), description: tx(project.content.solution), url: `/${locale}/case-studies/${project.slug}`, type: "article" },
   });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
-  const { slug } = await params;
-  const project = getProductionCase(slug);
-  if (!project) notFound();
+  const { locale, slug } = await params;
+  const found = getProductionCase(slug);
+  if (!found) notFound();
+  const tx = getTx(locale);
+  // Everything the page shows is translated here; paths and slugs have no translation and pass through.
+  const project = translateDeep(found, tx);
+  const c = project.content;
+  const image = caseImage(project.slug, project.image);
   return (
     <>
-      <main className="min-h-screen pb-16 text-[var(--text)]">
-        <div className="section-gutter mx-auto max-w-6xl">
-          <Link href="/en/case-studies" className="mb-10 inline-flex min-h-11 items-center gap-3 text-sm hover:underline"><ArrowLeft size={16} aria-hidden="true" />All case studies</Link>
-          <header className="mb-12 border-b border-[var(--border)] pb-10">
-            <p className="page-kicker mb-6">Case study · {project.content.sector}</p>
-            <h1 className="!max-w-5xl !text-[clamp(2.2rem,5vw,4.75rem)]">{project.content.headline}</h1>
-            <p className="mt-6 text-[var(--text-muted)]">{project.company} · {project.content.service}</p>
-          </header>
-          <CaseStudyDetail project={project} />
-          {project.slug === "covenant-desk" ? (
-            <section className="mt-12 border-t border-[var(--border)] pt-10" aria-labelledby="lenders-title">
-              <p className="page-kicker mb-4">Loan management systems</p>
-              <h2 id="lenders-title" className="mb-6">In production with five Hong Kong lenders. 17,000+ borrower records supported.</h2>
-              <p className="mb-8 max-w-3xl text-[var(--text-muted)]">
-                Covenant Desk is the AI lending system for mid-sized and enterprise banks, and for lending companies with 50 or more staff, across Asia. The lenders below run it in production today. Product, security and integration details are on{" "}
-                <a href="https://covenantdesk.hk/" className="underline underline-offset-4">covenantdesk.hk</a>.
-              </p>
-              <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-5">
-                {LENDING_PROJECTS.map((lender) => (
-                  <li key={lender.slug} className="border-t border-[var(--border)] pt-3">
-                    <span className="block font-medium">{lender.name}</span>
-                    {lender.nameZh ? <span className="block text-sm text-[var(--text-muted)]" lang="zh-HK">{lender.nameZh}</span> : null}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8">
-                Running a lending business? Get the free{" "}
-                <Link href="/en/resources/loan-management-system-checklist" className="underline underline-offset-4">loan management system checklist</Link>.
-              </p>
-            </section>
+      <main className={page.page}>
+        <SplitHero
+          label={<Link href="/en/case-studies">← {tx("All case studies")}</Link>}
+          title={c.headline.replace(/^[^:]+: /, "").replace(/^./, (letter) => letter.toUpperCase())}
+          image={image}
+          fit={project.slug === "storepilot" ? "contain" : "cover"}
+        >
+          <div className={styles.client}>
+            {project.logo && project.logo.width >= 80 ? (
+              <Image src={project.logo.src} alt={project.logo.alt} width={project.logo.width} height={project.logo.height} unoptimized />
+            ) : (
+              <strong>{project.company}</strong>
+            )}
+          </div>
+          {c.outcomes ? (
+            <dl className={styles.results} aria-label={tx("Key results")}>
+              {c.outcomes.slice(0, 2).map((o) => <div key={o.label}><dt>{o.label}</dt><dd>{o.metric}</dd></div>)}
+            </dl>
           ) : null}
-          <section className="mt-16 flex flex-wrap items-end justify-between gap-8 border-t border-[var(--border)] pt-10">
-            <div><p className="page-kicker mb-4">Have a similar challenge?</p><h2>Let’s put your ideas to work.</h2></div>
-            <Link href="/en/contact" className="btn-outline inline-flex items-center gap-5">Discuss your project <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        </SplitHero>
+
+        <section className={styles.summary} aria-labelledby="summary-title">
+          <div>
+            <h2 id="summary-title">{tx("Summary")}</h2>
+            <p>{c.solution}</p>
+            {c.website ? (
+              <a href={c.website.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                {c.website.label.replace(" →", "")} <Arrow /><span className="sr-only"> ({tx("opens in a new tab")})</span>
+              </a>
+            ) : null}
+          </div>
+          <dl className={styles.meta}>
+            <div><dt>{tx("Client")}</dt><dd>{project.company}</dd></div>
+            <div><dt>{tx("Industry")}</dt><dd>{project.industry}</dd></div>
+            <div><dt>{tx("Project")}</dt><dd>{c.service}</dd></div>
+            <div><dt>{tx("Services")}</dt><dd><ul>{project.services.map((name) => <li key={name}>{name}</li>)}</ul></dd></div>
+          </dl>
+        </section>
+
+        {c.quote ? (
+          <figure className={styles.quote}>
+            <blockquote>{c.quote}</blockquote>
+            <figcaption>{c.quoteRole}</figcaption>
+          </figure>
+        ) : null}
+
+        <section className={styles.situation} aria-labelledby="situation-title">
+          <div className={styles.inner}>
+            <div>
+              <h2 id="situation-title">{tx("The situation")}</h2>
+              <p>{c.challenge}</p>
+            </div>
+            {project.video ? (
+              <video controls preload="metadata" playsInline muted loop poster={project.image} aria-label={`${project.company}: ${tx("project film")}`}>
+                <source src={project.video} type="video/mp4" />
+              </video>
+            ) : (
+              <div className={styles.drawing}><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 1000px) 100vw, 600px" /></div>
+            )}
+          </div>
+        </section>
+
+        {c.capabilities ? (
+          <section className={styles.solution} aria-labelledby="solution-title">
+            <h2 id="solution-title">{locale === "en" ? (c.solutionLabel ?? en.caseStudiesPage.solutionLabel).replace(/ [A-Z](?=[a-z])/g, (m) => m.toLowerCase()) : tx(c.solutionLabel ?? en.caseStudiesPage.solutionLabel)}</h2>
+            <ol>
+              {c.capabilities.map((item, index) => (
+                <li key={item.name}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{item.name}</h3><p>{item.body}</p></li>
+              ))}
+            </ol>
           </section>
-        </div>
+        ) : null}
+
+        {project.gallery ? (
+          <section className={styles.gallery} aria-labelledby="gallery-title">
+            <h2 id="gallery-title">{tx("How the work looks")}</h2>
+            <ul>
+              {project.gallery.map((shot) => (
+                <li key={shot.src}><figure><span><Image src={shot.src} alt="" fill sizes="(max-width: 700px) 100vw, 600px" /></span><figcaption>{shot.alt}</figcaption></figure></li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {c.outcomes ? (
+          <section className={styles.outcomes} aria-labelledby="results-title">
+            <h2 id="results-title">{tx("The result")}</h2>
+            <dl>{c.outcomes.map((o) => <div key={o.label}><dt>{o.label}</dt><dd>{o.metric}</dd></div>)}</dl>
+            {c.outcomesNote ? <p>{c.outcomesNote}</p> : null}
+          </section>
+        ) : null}
+
+        {project.slug === "covenant-desk" ? (
+          <div className={styles.panel}>
+            <DarkPanel
+              title="In production with five Hong Kong lenders"
+              body={
+                <>
+                  <p>{tx("Covenant Desk is the AI lending system for mid-sized and enterprise banks, and for lending companies with 50 or more staff, across Asia.")} <a href="https://covenantdesk.hk/">covenantdesk.hk</a></p>
+                  <ul className={styles.lenders}>
+                    {LENDING_PROJECTS.map((lender) => <li key={lender.slug}>{lender.name}{lender.nameZh ? <span lang="zh-HK"> {lender.nameZh}</span> : null}</li>)}
+                  </ul>
+                </>
+              }
+              cta={{ href: "/en/resources/loan-management-system-checklist", label: "Get the free lending system checklist" }}
+            />
+          </div>
+        ) : null}
+
+        <CaseCards items={caseCards(...RELATED[project.slug])} />
       </main>
       <SiteFooter />
     </>

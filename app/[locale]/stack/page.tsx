@@ -1,13 +1,11 @@
-import { withSocialMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/i18n/server";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StackContent } from "./stack-content";
 
-export const metadata: Metadata = withSocialMetadata({
+export const generateMetadata = pageMetadata("/stack", {
   title: "Tech Stack & Integrations | Deview",
   description:
     "The AI models, cloud platforms, enterprise integrations, and engineering tools Deview uses to build production AI systems.",
-  alternates: { canonical: "/en/stack" },
 });
 
 export default function StackPage() {

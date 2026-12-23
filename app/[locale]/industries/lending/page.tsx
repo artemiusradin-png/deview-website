@@ -1,12 +1,10 @@
-import { withSocialMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/i18n/server";
 import { LendingContent } from "./lending-content";
 
-export const metadata: Metadata = withSocialMetadata({
+export const generateMetadata = pageMetadata("/industries/lending", {
   title: "Custom Loan Management Systems & Lending Software Development | Deview",
   description:
     "Custom loan management systems (LMS) and AI automation for commercial lenders, private debt funds, and fintechs globally. Multi-currency ledgers, borrower portals, automated underwriting, and proven multi-tenant deployments.",
-  alternates: { canonical: "/en/industries/lending" },
 });
 
 const SITE_URL = "https://deviewai.com";

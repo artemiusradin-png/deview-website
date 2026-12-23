@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { LeadMagnetDetails } from "@/components/LeadMagnetDetails";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AUTOMATION_PLAYBOOK_DETAILS } from "@/lib/lead-magnet-details";

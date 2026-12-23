@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SubpageNav } from "@/components/SubpageNav";
@@ -384,10 +385,10 @@ function LoginView({
           <p className="text-[0.65rem] leading-relaxed text-[var(--white-30)]">
             {t.footerNote}{" "}
             <a
-              href="mailto:info@deviewai.com"
+              href={`mailto:${SITE_INQUIRY_EMAIL}`}
               className="text-[var(--white-50)] underline underline-offset-4 hover:text-[var(--white-80)]"
             >
-              info@deviewai.com
+              {SITE_INQUIRY_EMAIL}
             </a>
           </p>
 
@@ -500,7 +501,7 @@ export default function ClientPortalPage() {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter hideCta />
     </>
   );
 }

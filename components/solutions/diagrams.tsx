@@ -8,8 +8,8 @@ import type { DiagramId, FlowDiagram } from "@/lib/solutions/types";
  */
 
 const INK = "#171207";
-const PAPER = "#fffdf7";
-const MUTED = "#655f54";
+const PAPER = "#ffffff";
+const MUTED = "#5f5a50";
 const ACCENT = "#ffc933";
 const FONT = "var(--font-satoshi), var(--font-archivo), sans-serif";
 

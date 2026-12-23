@@ -40,12 +40,12 @@ export const MARKETS: Record<MarketSlug, Market> = {
     countryCode: "HK",
     seoTitle: "Software Development & AI Consulting in Hong Kong | Deview",
     seoDescription:
-      "Hong Kong-headquartered AI consulting, software engineering, and data engineering for operations and finance teams. Fixed-scope systems shipped in weeks.",
+      "AI consulting, software engineering, and data engineering for Hong Kong operations and finance teams. Fixed-scope systems shipped in weeks.",
     eyebrow: "Hong Kong AI consulting",
     headline: "Production AI and software for Hong Kong operations teams.",
     introduction:
-      "Deview is headquartered in Hong Kong. We help operations and finance teams replace document-heavy, repetitive work with secure AI systems, custom platforms, and reliable data pipelines.",
-    presence: "Hong Kong headquarters and local client coordination.",
+      "Deview has an office in Hong Kong. We help operations and finance teams replace document-heavy, repetitive work with secure AI systems, custom platforms, and reliable data pipelines.",
+    presence: "Hong Kong office and local client coordination.",
     contextTitle: "Built for bilingual, regulated, high-volume operations",
     context:
       "Hong Kong projects often sit at the intersection of English and Traditional Chinese documents, regional systems, and demanding governance requirements. We scope the workflow first, then build the smallest production system that removes the bottleneck without forcing teams into a separate tool.",
@@ -97,7 +97,7 @@ export const MARKETS: Record<MarketSlug, Market> = {
       {
         question: "Does Deview have a Hong Kong presence?",
         answer:
-          "Yes. Deview is headquartered in Hong Kong, and Eden Lam is the main point of contact for Hong Kong client coordination.",
+          "Yes. Deview has an office in Hong Kong, and Eden Lam is the main point of contact for Hong Kong client coordination.",
       },
       {
         question: "Can the system process Traditional Chinese and English?",

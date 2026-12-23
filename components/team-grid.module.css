@@ -21,7 +21,7 @@
   aspect-ratio: 5 / 7;
   overflow: hidden;
   background: #d9d1c1;
-  color: #fffdf7;
+  color: #ffffff;
 }
 .grid[data-variant="grid"] .card {
   aspect-ratio: 5 / 6;
@@ -93,10 +93,10 @@
 }
 .grid .name {
   margin: 0;
-  color: #fffdf7;
-  font-family: var(--font-satoshi), var(--font-archivo), sans-serif;
+  color: #ffffff;
+  font-family: var(--font-serif), var(--font-archivo), sans-serif;
   font-size: clamp(18px, 1.5vw, 23px);
-  font-weight: 500;
+  font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
@@ -140,7 +140,7 @@
   aspect-ratio: 5 / 7;
   padding: 14px 16px 16px;
   background: #171207;
-  color: #fffdf7;
+  color: #ffffff;
 }
 .moreLabel {
   font-size: 10px;
@@ -157,10 +157,10 @@
 .moreBody strong {
   display: block;
   margin-bottom: 10px;
-  color: #fffdf7;
-  font-family: var(--font-satoshi), var(--font-archivo), sans-serif;
+  color: #ffffff;
+  font-family: var(--font-serif), var(--font-archivo), sans-serif;
   font-size: clamp(44px, 4.4vw, 72px);
-  font-weight: 500;
+  font-weight: 300;
   line-height: 0.9;
   letter-spacing: -0.04em;
 }
@@ -230,7 +230,7 @@
   .grid[data-variant="grid"] .bioBelow {
     display: block;
     margin-top: 14px;
-    color: #655f54;
+    color: #5f5a50;
     font-size: 15px;
     line-height: 1.55;
   }

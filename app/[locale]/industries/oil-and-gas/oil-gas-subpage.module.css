@@ -1,7 +1,7 @@
 /* Shared CSS module for Oil & Gas Regional Hubs and Country Market pages */
 .page {
   min-height: 100vh;
-  background: var(--ds-canvas, #fffdf7);
+  background: var(--ds-canvas, #ffffff);
   color: var(--ds-ink, #171207);
   padding: calc(5.5rem + env(safe-area-inset-top)) 0 max(4rem, env(safe-area-inset-bottom));
 }
@@ -19,7 +19,7 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   margin-bottom: 32px;
 }
 
@@ -34,7 +34,7 @@
 }
 
 .breadcrumbSep {
-  color: var(--ds-line, #d7cfbf);
+  color: var(--ds-line, #e4e1da);
 }
 
 .breadcrumbCurrent {
@@ -44,7 +44,7 @@
 
 .hero {
   padding-bottom: 56px;
-  border-bottom: 1px solid var(--ds-line, #d7cfbf);
+  border-bottom: 1px solid var(--ds-line, #e4e1da);
 }
 
 .kicker {
@@ -54,7 +54,7 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   margin-bottom: 18px;
 }
 
@@ -80,7 +80,7 @@
 .heroLead {
   font-size: clamp(16px, 1.8vw, 19px);
   line-height: 1.6;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   max-width: 860px;
   margin: 0 0 36px;
 }
@@ -93,6 +93,7 @@
 }
 
 .primaryBtn {
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -109,16 +110,17 @@
 
 .primaryBtn:hover {
   background: var(--ds-ink, #171207);
-  color: #fffdf7;
+  color: #ffffff;
 }
 
 .secondaryBtn {
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 14px 28px;
-  border: 1px solid var(--ds-line, #d7cfbf);
-  background: #fffdf7;
+  border: 1px solid var(--ds-line, #e4e1da);
+  background: #ffffff;
   color: var(--ds-ink, #171207);
   font-size: 12px;
   font-weight: 600;
@@ -130,7 +132,7 @@
 
 .secondaryBtn:hover {
   border-color: var(--ds-ink, #171207);
-  background: var(--ds-surface, #f3eee2);
+  background: var(--ds-surface, #f6f5f1);
 }
 
 /* Trust Bar / Presence Grid */
@@ -138,12 +140,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
-  border-bottom: 1px solid var(--ds-line, #d7cfbf);
+  border-bottom: 1px solid var(--ds-line, #e4e1da);
 }
 
 .trustItem {
   padding: 32px 28px;
-  border-right: 1px solid var(--ds-line, #d7cfbf);
+  border-right: 1px solid var(--ds-line, #e4e1da);
   display: flex;
   flex-direction: column;
 }
@@ -173,14 +175,14 @@
 .trustText {
   font-size: 14px;
   line-height: 1.55;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   margin: 0;
 }
 
 /* Standard Section Layout */
 .section {
   padding: clamp(56px, 7vw, 84px) 0;
-  border-bottom: 1px solid var(--ds-line, #d7cfbf);
+  border-bottom: 1px solid var(--ds-line, #e4e1da);
 }
 
 .sectionHeader {
@@ -210,7 +212,7 @@
 .sectionLead {
   font-size: 16px;
   line-height: 1.6;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   max-width: 800px;
   margin: 0;
 }
@@ -224,8 +226,8 @@
 
 .card {
   padding: 32px;
-  background: #fffdf7;
-  border: 1px solid var(--ds-line, #d7cfbf);
+  background: #ffffff;
+  border: 1px solid var(--ds-line, #e4e1da);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -262,7 +264,7 @@
 .cardBody {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   margin: 0;
 }
 
@@ -276,7 +278,7 @@
   text-transform: uppercase;
   color: var(--ds-ink, #171207);
   text-decoration: none;
-  border-bottom: 1px solid var(--ds-line, #d7cfbf);
+  border-bottom: 1px solid var(--ds-line, #e4e1da);
   padding-bottom: 4px;
   align-self: flex-start;
   transition: border-color 150ms ease;
@@ -288,8 +290,8 @@
 
 /* Customizability Feature Box */
 .customBox {
-  background: var(--ds-surface, #f3eee2);
-  border: 1px solid var(--ds-line, #d7cfbf);
+  background: var(--ds-surface, #f6f5f1);
+  border: 1px solid var(--ds-line, #e4e1da);
   padding: clamp(36px, 5vw, 56px);
 }
 
@@ -316,7 +318,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
   margin-top: 36px;
-  border-top: 1px solid var(--ds-line, #d7cfbf);
+  border-top: 1px solid var(--ds-line, #e4e1da);
   padding-top: 36px;
 }
 
@@ -331,7 +333,7 @@
 .customItem p {
   font-size: 14px;
   line-height: 1.55;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   margin: 0;
 }
 
@@ -350,8 +352,8 @@
 
 .specCard {
   padding: 22px 24px;
-  background: #fffdf7;
-  border: 1px solid var(--ds-line, #d7cfbf);
+  background: #ffffff;
+  border: 1px solid var(--ds-line, #e4e1da);
 }
 
 .specLabel {
@@ -374,7 +376,7 @@
 .specText {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   margin: 0;
 }
 
@@ -387,8 +389,8 @@
 
 .countryCard {
   padding: 24px;
-  background: #fffdf7;
-  border: 1px solid var(--ds-line, #d7cfbf);
+  background: #ffffff;
+  border: 1px solid var(--ds-line, #e4e1da);
   text-decoration: none;
   color: inherit;
   display: flex;
@@ -420,7 +422,7 @@
 .countryDesc {
   font-size: 13px;
   line-height: 1.55;
-  color: var(--ds-muted, #655f54);
+  color: var(--ds-muted, #5f5a50);
   margin: 0 0 20px;
 }
 
@@ -444,8 +446,8 @@
 }
 
 .faqItem {
-  background: #fffdf7;
-  border: 1px solid var(--ds-line, #d7cfbf);
+  background: #ffffff;
+  border: 1px solid var(--ds-line, #e4e1da);
   padding: 20px 24px;
   cursor: pointer;
   transition: border-color 150ms ease;
@@ -488,8 +490,8 @@ details[open] .faqPlus {
   margin: 16px 0 0;
   font-size: 14px;
   line-height: 1.65;
-  color: var(--ds-muted, #655f54);
-  border-top: 1px solid var(--ds-line, #d7cfbf);
+  color: var(--ds-muted, #5f5a50);
+  border-top: 1px solid var(--ds-line, #e4e1da);
   padding-top: 14px;
 }
 
@@ -498,7 +500,7 @@ details[open] .faqPlus {
   margin-top: 72px;
   padding: clamp(48px, 6vw, 72px);
   background: var(--ds-ink, #171207);
-  color: #fffdf7;
+  color: #ffffff;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
   gap: 40px;
@@ -522,7 +524,7 @@ details[open] .faqPlus {
   line-height: 1.04;
   letter-spacing: -0.035em;
   margin: 0 0 16px;
-  color: #fffdf7;
+  color: #ffffff;
 }
 
 .closingBody {
@@ -554,7 +556,7 @@ details[open] .faqPlus {
 }
 
 .closingBtn:hover {
-  background: #fffdf7;
+  background: #ffffff;
   color: var(--ds-ink, #171207);
 }
 
@@ -565,7 +567,7 @@ details[open] .faqPlus {
   }
   .trustItem {
     border-right: none;
-    border-bottom: 1px solid var(--ds-line, #d7cfbf);
+    border-bottom: 1px solid var(--ds-line, #e4e1da);
   }
   .trustItem:last-child {
     border-bottom: none;

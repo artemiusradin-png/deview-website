@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import type { LeadMagnetDetails as Details } from "@/lib/lead-magnet-details";
 import styles from "./lead-magnet.module.css";
 

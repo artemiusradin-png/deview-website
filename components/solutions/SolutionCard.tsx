@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { assetById, solutionPath, type SolutionPage } from "@/lib/solutions";
 import { coverPath } from "./covers";
 import { getSolutionCategory } from "./categories";

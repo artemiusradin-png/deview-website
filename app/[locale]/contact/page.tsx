@@ -12,7 +12,7 @@ import { SITE_INQUIRY_EMAIL, buildInquiryMailto } from "@/lib/site-contact";
 import { emitAnalyticsEvent, getAttributionContext } from "@/lib/analytics/events";
 
 const rise = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 0 },
   animate: { opacity: 1, y: 0 },
 };
 
@@ -142,7 +142,7 @@ function ContactFormInner() {
 
   return (
     <motion.form
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 1, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2, duration: 0.55 }}
       className="space-y-5"
@@ -254,7 +254,7 @@ function ContactFormInner() {
 }
 
 export default function ContactPage() {
-  const { dict } = useLocaleContext();
+  const { dict, tx } = useLocaleContext();
   const sp = dict.subpages;
   const f = dict.contactForm;
 
@@ -264,12 +264,12 @@ export default function ContactPage() {
         <div className="relative mx-auto max-w-6xl">
           <SubpageNav backHref="/" />
           <PageIntro
-            label="Let’s talk"
+            label={tx("Let’s talk")}
             title={
               <>
-                Your next move.
+                {tx("Your next move.")}
                 <br />
-                Let’s make it.
+                {tx("Let’s make it.")}
               </>
             }
           >
@@ -284,14 +284,14 @@ export default function ContactPage() {
               className="panel border border-[var(--white-20)] bg-[var(--surface)] p-5 md:p-8"
             >
               <h2 className="mb-8">
-                A few details.
-                <br />A good start.
+                {tx("A few details.")}
+                <br />{tx("A good start.")}
               </h2>
 
               <Suspense
                 fallback={
                   <div className="animate-pulse py-12 text-center text-sm text-[var(--white-40)]">
-                    Loading contact form...
+                    {tx("Loading contact form...")}
                   </div>
                 }
               >
@@ -341,7 +341,7 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-      <SiteFooter rootPrefix="/" />
+      <SiteFooter hideCta />
     </>
   );
 }

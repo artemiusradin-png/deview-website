@@ -1,0 +1,12 @@
+.frame { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 5px; min-height: 300px; height: 100%; color: #171207; }
+.frame::before { content: ""; position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.frame[data-tone="0"] { background: radial-gradient(80% 70% at 90% 10%, #ffc933, transparent 65%), radial-gradient(90% 80% at 0% 100%, #c45a00, transparent 65%), #f0a020; }
+.frame[data-tone="1"] { background: radial-gradient(80% 80% at 10% 10%, #0d4a52, transparent 70%), radial-gradient(80% 70% at 100% 100%, #ffc933, transparent 60%), #2b6f70; }
+.frame[data-tone="2"] { background: radial-gradient(80% 80% at 100% 0%, #171207, transparent 70%), radial-gradient(90% 80% at 0% 100%, #ffb400, transparent 65%), #7a5312; }
+.plate { position: relative; width: min(62%, 300px); aspect-ratio: 1; background: #fff linear-gradient(#ece8df 1px, transparent 1px) 0 0 / 100% 12.5%; }
+.plate::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #ece8df 1px, transparent 1px) 0 0 / 12.5% 100%; }
+.plate svg { position: absolute; inset: 9%; width: 82%; height: 82%; }
+.pulse { stroke: #e8a200; stroke-width: 3; stroke-dasharray: 9 91; animation: travel 9s linear infinite; }
+@keyframes travel { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
