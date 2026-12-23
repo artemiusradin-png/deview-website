@@ -116,20 +116,24 @@
 .cursor span { position: absolute; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: #fff; transition: transform 200ms; }
 .cursor[data-on="link"] span { transform: scale(2.8); }
 
-/* Doorway to the branch on the main homepage */
-.home { --sans: var(--font-mk), "PingFang HK", "Noto Sans HK", sans-serif; --serif: var(--font-mk-serif), Georgia, "Songti TC", serif; position: relative; isolation: isolate; overflow: hidden; background: #000; color: #fff; font-family: var(--sans); }
+/* Doorway to the branch on the main homepage. Gaps, height, text column and headline size match .full in site/scroll.module.css. */
+.home { --sans: var(--font-mk), "PingFang HK", "Noto Sans HK", sans-serif; --serif: var(--font-mk-serif), Georgia, "Songti TC", serif; position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(860px, 92vh); margin-top: 128px; overflow: hidden; background: #000; color: #fff; font-family: var(--sans); }
 .home > img { z-index: -1; object-fit: cover; opacity: 0.55; transition: transform 1400ms; }
 .home:hover > img { transform: scale(1.03); }
 .home::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / 0.75), transparent 75%), linear-gradient(transparent 55%, #000); }
-.homeInner { padding: 110px var(--gutter-home, 4vw) 60px; }
+.homeInner { padding: 96px var(--gutter) 64px calc(var(--gutter) + var(--col)); }
 .homeLogo { display: block; margin: 0 0 32px; color: #fff; font-size: 24px; font-weight: 600; }
-.home h2 { hyphens: manual !important; max-width: 11em; margin: 0; color: #fff; font-family: var(--sans); font-size: clamp(40px, 5.2vw, 84px); font-weight: 600; line-height: 1.12; letter-spacing: 0; }
-.home .homeText { max-width: 32em; margin: 24px 0 36px; color: #e2e2e2; font-size: 19px; line-height: 1.5; }
+.home h2 { hyphens: manual !important; max-width: 11em; margin: 0; color: #fff; font-family: var(--sans); font-size: clamp(38px, 4.6vw, 72px); font-weight: 600; line-height: 1.1; letter-spacing: 0; }
+.home .homeText { max-width: 52ch; margin: 24px 0 32px; color: #e2e2e2; font-size: 18px; line-height: 1.6; }
 .home a { display: inline-block; padding: 15px 30px; background: #fff; color: #000; font-weight: 600; text-decoration: none; transition: background 250ms, color 250ms; }
 .home a:hover { background: #000; color: #fff; }
-.home .marquee { padding: 0 0 50px; }
+.home .marquee { flex: none; margin: 0; padding: 0 0 48px; }
 .home .marquee p { color: #fff; font-size: clamp(44px, 5.6vw, 90px); }
 
+@media (max-width: 1000px) {
+  .home { min-height: 600px; margin-top: 72px; }
+  .homeInner { padding: 64px 20px 40px; }
+}
 @media (max-width: 900px) {
   .brand { --gut: 22px; }
   .lines span:nth-child(2), .lines span:nth-child(3) { opacity: 0.6; }
@@ -145,7 +149,6 @@
   .contact { gap: 40px; padding-block: 64px 80px; }
   .footer { flex-direction: column; align-items: flex-start; }
   .footer > div:last-child { justify-items: start; text-align: left; }
-  .homeInner { padding: 80px 20px 48px; }
 }
 /* Phones: shorter film, projects as phone screens, services to swipe through */
 @media (max-width: 700px) {
@@ -210,8 +213,7 @@
   .footer { gap: 20px; padding-block: 40px max(36px, env(safe-area-inset-bottom)); }
   .footer > div { gap: 4px; }
   .footer a { padding: 9px 0; }
-  .homeInner { padding: 72px 20px 40px; }
-  .home h2 { font-size: clamp(36px, 10.6vw, 50px); }
+  .home h2 { font-size: 38px; }
   .home .homeText { margin: 18px 0 28px; font-size: 17px; }
 }
 /* A phone held sideways: no room for a pinned film */
