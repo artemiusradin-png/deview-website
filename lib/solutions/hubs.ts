@@ -108,7 +108,7 @@ export const SOLUTION_HUBS: SolutionHub[] = [
       },
       {
         q: "Where can I see the team's oil and gas background?",
-        a: "The oil and gas page lists projects from 2010 to 2020 in planning, control, engineering data and reporting. The EnerQuest case study shows a recent upstream production management pilot.",
+        a: "The oil and gas page describes the planning, control, engineering data and reporting systems we build. The EnerQuest case study shows a recent upstream production management pilot.",
       },
     ],
   },

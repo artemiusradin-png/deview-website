@@ -1136,7 +1136,7 @@ export const en = {
           role: "Data Science & Software Engineering",
           photo: "/team/mikhail-shishlenin-800.webp",
           initials: "MS",
-          bio: "Leads Deview's software engineering practice and architecture for complex enterprise systems, bringing experience from Gazprom and the delivery of a digital platform for a major oil and gas company.",
+          bio: "Leads Deview's software engineering practice and architecture for complex enterprise systems, bringing experience delivering a digital platform for a major oil and gas company.",
         },
         { name: "Eden Lam", role: "Software Engineer & Hong Kong Relations", photo: "/team/eden-lam-800.webp", initials: "EL", bio: "Builds the platforms behind Deview's client work and is the main point of contact for clients in Hong Kong." },
         {
@@ -1293,7 +1293,7 @@ export const en = {
   caseStudiesPage: {
     sectionLabel: "CASE STUDIES",
     h1: "Measurable outcomes from live deployments.",
-    subtitle: "Oil & gas planning, control and reporting systems from 2010 to 2020, alongside newer AI and software projects in agriculture, lending, senior care, e-commerce, ventilation, fitness and energy.",
+    subtitle: "AI and software projects in energy, agriculture, lending, senior care, e-commerce, ventilation and fitness.",
     challengeLabel: "The Challenge",
     solutionLabel: "What We Built",
     capabilitiesLabel: "AI Capabilities",

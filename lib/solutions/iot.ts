@@ -1112,7 +1112,7 @@ export const IOT_PAGES: SolutionPage[] = [
     ],
     proof: [
       { label: "EnerQuest: one operating picture from wellhead to boardroom", href: "/case-studies/enerquest" },
-      { label: "Oil and gas projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Upstream production management system", href: "/solutions/upstream-production-management-system" },
     ],
     faqs: [

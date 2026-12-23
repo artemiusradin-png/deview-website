@@ -1,15 +1,16 @@
 import { en } from "@/lib/i18n/dict-en";
-import { OIL_GAS_CASES_NEWEST_FIRST, oilGasCasePath, type OilGasLogo } from "@/lib/oil-gas-cases";
+
+export type CaseLogo = { src: string; width: number; height: number; alt: string };
 
 /** Client logos already on the site, shown on a plate over each card's work visual. */
-const COVENANT_LOGO: OilGasLogo = { src: "/client-logos/covenant-desk.png", width: 1855, height: 427, alt: "Covenant Desk" };
-const STOREPILOT_LOGO: OilGasLogo = { src: "/client-logos/storepilot.svg", width: 168, height: 32, alt: "StorePilot AI" };
-const AGRO_ARENA_LOGO: OilGasLogo = { src: "/client-logos/agro-arena.svg", width: 144, height: 48, alt: "Agro Arena" };
-const GRAND_FINANCE_LOGO: OilGasLogo = { src: "/client-logos/grand-finance.png", width: 149, height: 47, alt: "Grand Finance" };
-const JETFANS_LOGO: OilGasLogo = { src: "/client-logos/jetfans-eu.png", width: 181, height: 242, alt: "Jetfans" };
-const NEXTAIR_LOGO: OilGasLogo = { src: "/client-logos/nextair.png", width: 50, height: 48, alt: "Nextair" };
-const ENERQUEST_LOGO: OilGasLogo = { src: "/client-logos/enerquest.png", width: 383, height: 91, alt: "EnerQuest Energy" };
-const FIZKULTURA_LOGO: OilGasLogo = { src: "/client-logos/fizkultura.png", width: 118, height: 79, alt: "Fizkultura" };
+const COVENANT_LOGO: CaseLogo = { src: "/client-logos/covenant-desk.png", width: 1855, height: 427, alt: "Covenant Desk" };
+const STOREPILOT_LOGO: CaseLogo = { src: "/client-logos/storepilot.svg", width: 168, height: 32, alt: "StorePilot AI" };
+const AGRO_ARENA_LOGO: CaseLogo = { src: "/client-logos/agro-arena.svg", width: 144, height: 48, alt: "Agro Arena" };
+const GRAND_FINANCE_LOGO: CaseLogo = { src: "/client-logos/grand-finance.png", width: 149, height: 47, alt: "Grand Finance" };
+const JETFANS_LOGO: CaseLogo = { src: "/client-logos/jetfans-eu.png", width: 181, height: 242, alt: "Jetfans" };
+const NEXTAIR_LOGO: CaseLogo = { src: "/client-logos/nextair.png", width: 50, height: 48, alt: "Nextair" };
+const ENERQUEST_LOGO: CaseLogo = { src: "/client-logos/enerquest.png", width: 383, height: 91, alt: "EnerQuest Energy" };
+const FIZKULTURA_LOGO: CaseLogo = { src: "/client-logos/fizkultura.png", width: 118, height: 79, alt: "Fizkultura" };
 
 /** Screens from the demo films, for the "how the work looks" gallery on project pages. */
 const AGRO_GALLERY = [
@@ -57,7 +58,7 @@ export type CaseLibraryEntry = {
   searchText: string;
   image?: string;
   imageAlt?: string;
-  logo?: OilGasLogo;
+  logo?: CaseLogo;
   year?: number;
 };
 
@@ -69,7 +70,6 @@ const LIBRARY_ORDER = [
   "fizkultura",
   "enerquest",
   "lms-grand-finance",
-  "gazprom-international-management-reporting-analytics-portal",
   "agroplatforma",
   "covenant-desk",
   "senior-care-documentation",
@@ -101,20 +101,6 @@ export const CASE_LIBRARY: CaseLibraryEntry[] = [
     imageAlt: lender.imageAlt,
     logo: "logo" in lender ? lender.logo : undefined,
     searchText: `${lender.name} ${lender.nameZh} loan management system lending software money lender Hong Kong borrower portal repayments collections`,
-  })),
-  ...OIL_GAS_CASES_NEWEST_FIRST.map((project) => ({
-    id: project.slug,
-    href: oilGasCasePath(project.slug),
-    company: project.company,
-    industry: "Oil & gas",
-    services: project.discipline.includes("data") || project.discipline.includes("analytics")
-      ? ["Data engineering"] : ["Digital product engineering"],
-    headline: project.project,
-    searchText: [project.discipline, project.summary, project.context, project.location, project.workType, project.scope?.join(" "), project.year].join(" "),
-    logo: project.logo,
-    image: `/images/cases/covers/${project.slug}.webp`,
-    imageAlt: `Drawing: ${project.project.toLowerCase()}`,
-    year: project.year,
   })),
 ].sort((a, b) => libraryRank(a.id) - libraryRank(b.id));
 

@@ -1337,7 +1337,7 @@ export const DATA_BANKING_OG_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas reporting and analytics portal projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Grand Finance: one management portal across departments and tools", href: "/case-studies#finance" },
       { label: "Data engineering and analytics", href: "/services/data-engineering" },
     ],

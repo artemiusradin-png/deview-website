@@ -195,7 +195,7 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas planning, control and reporting projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Enterprise platforms service", href: "/services/enterprise-platforms" },
       { label: "Contractor and supplier portal", href: "/solutions/contractor-and-supplier-portal" },
     ],
@@ -423,7 +423,7 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas planning, control and reporting projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Enterprise platforms service", href: "/services/enterprise-platforms" },
       { label: "Oil and gas project planning and controls software", href: "/solutions/oil-and-gas-project-controls-software" },
     ],
@@ -651,7 +651,7 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas engineering data management work, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Data engineering and analytics", href: "/services/data-engineering" },
       { label: "Asset integrity management system", href: "/solutions/asset-integrity-management-system" },
     ],

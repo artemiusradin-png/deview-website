@@ -4,9 +4,8 @@ import Link from "next/link";
 import { SilentCaseVideo } from "@/components/SilentCaseVideo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SubpageNav } from "@/components/SubpageNav";
-import { ProofLink } from "@/components/analytics/ProofLink";
 import { withSocialMetadata } from "@/lib/seo";
-import { OIL_GAS_CASE_LIST, OIL_GAS_HUB_PATH, OIL_GAS_PAGES_UPDATED, oilGasCasePath } from "@/lib/oil-gas-cases";
+import { OIL_GAS_HUB_PATH, OIL_GAS_PAGES_UPDATED } from "@/lib/oil-gas/hub";
 import { getAllRegions } from "@/lib/oil-gas/regions";
 import { getAllMarkets } from "@/lib/oil-gas/markets";
 import styles from "./oil-gas.module.css";
@@ -23,30 +22,12 @@ export const metadata: Metadata = withSocialMetadata({
   openGraph: { title: seoTitle, description: seoDescription, url: canonicalUrl, siteName: "Deview", type: "website" },
 });
 
-const CLIENTS = [
-  { name: "Lukoil", src: "/client-logos/oil-gas/lukoil.svg", width: 157, height: 32 },
-  { name: "Gazprom Neft", src: "/client-logos/oil-gas/gazprom-neft.png", width: 878, height: 433 },
-  { name: "Gazprom International", src: "/client-logos/oil-gas/gazprom-international.png", width: 203, height: 100 },
-  { name: "Tomskneft", src: "/client-logos/oil-gas/tomskneft.png", width: 138, height: 83 },
-  { name: "EnerQuest Energy", src: "/client-logos/enerquest.png", width: 383, height: 91 },
-] as const;
-
 const PILLARS = [
   { number: "01", label: "Controls", title: "Capital Project Controls & Scheduling", body: "A governed schedule, actuals and exceptions across the capital portfolio, with Primavera P6 and SAP PM synchronisation where the environment requires it.", proof: "Planning → actuals → management action" },
   { number: "02", label: "Engineering intelligence", title: "Engineering Data & Drawing RAG", body: "Source-grounded retrieval across P&IDs, isometric drawings and technical records, with ASME and API context preserved for expert review.", proof: "Question → cited source → human review" },
   { number: "03", label: "Field operations", title: "Daily Drilling & Field Production", body: "Automated DDR parsing, production telemetry and exception handling assembled into one operating picture from field to management.", proof: "Field event → structured record → decision" },
   { number: "04", label: "Sovereignty", title: "On-Premise & Air-Gapped Security", body: "Private infrastructure, sovereign VPC or air-gapped deployment patterns designed for zero cloud leakage and controlled model access.", proof: "Your environment → your data boundary" },
 ] as const;
-
-const areas = OIL_GAS_CASE_LIST.reduce<Array<{ discipline: string; cases: typeof OIL_GAS_CASE_LIST }>>((groups, item) => {
-  const existing = groups.find((group) => group.discipline === item.discipline);
-  if (existing) existing.cases.push(item); else groups.push({ discipline: item.discipline, cases: [item] });
-  return groups;
-}, []);
-
-const projectLogoCredits = [...new Map(
-  OIL_GAS_CASE_LIST.flatMap((project) => project.logo?.credit ? [[project.logo.src, project.logo.credit] as const] : []),
-).values()];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -55,7 +36,6 @@ const structuredData = {
   name: seoTitle,
   description: seoDescription,
   dateModified: OIL_GAS_PAGES_UPDATED,
-  mainEntity: { "@type": "ItemList", numberOfItems: OIL_GAS_CASE_LIST.length, itemListElement: OIL_GAS_CASE_LIST.map((item, index) => ({ "@type": "ListItem", position: index + 1, url: `${SITE_URL}${oilGasCasePath(item.slug)}`, name: `${item.company}: ${item.project}` })) },
 };
 
 export default function OilAndGasPage() {
@@ -72,14 +52,6 @@ export default function OilAndGasPage() {
               <div><p>Digital oilfield systems, engineering data and project controls for teams that cannot accept a disconnected record—or an uncontrolled cloud boundary.</p><Link href="/en/contact" className={styles.inlineLink}>Discuss an operating system <span>↗</span></Link></div>
             </div>
           </header>
-
-          <section className={styles.clients} aria-label="Energy project companies">
-            <p>Energy project experience</p>
-            <div>
-              {CLIENTS.map((client) => <span key={client.name}><Image src={client.src} alt={client.name} width={client.width} height={client.height} unoptimized /></span>)}
-              <span className={styles.wordmark}>JOC Vietgazprom</span>
-            </div>
-          </section>
 
           <section className={styles.flagship} aria-labelledby="dof-heading">
             <div className={styles.sectionLead}>
@@ -107,52 +79,9 @@ export default function OilAndGasPage() {
             </ol>
           </section>
 
-          <section className={styles.projects} aria-labelledby="projects-heading">
-            <div className={styles.sectionLead}>
-              <div><p className={styles.kicker}><span>03</span> Field record</p><h2 id="projects-heading">Six systems.<br />A decade of operating context.</h2></div>
-              <p>Original project facts, scope and architectural drawings—each connected to its complete case record.</p>
-            </div>
-            <div className={styles.projectGrid}>
-              {OIL_GAS_CASE_LIST.map((project, index) => (
-                <article key={project.slug} className={styles.projectCard}>
-                  <ProofLink
-                    href={oilGasCasePath(project.slug)}
-                    sourceAssetId="oil-and-gas-industry"
-                    proofId={project.slug}
-                    className={styles.projectVisual}
-                  >
-                    <Image src={`/images/cases/covers/${project.slug}.webp`} alt={`Architectural drawing for ${project.company}: ${project.project}`} fill sizes="(max-width: 760px) 100vw, 50vw" />
-                    {project.logo ? <span className={styles.projectLogo}><Image src={project.logo.src} alt={project.logo.alt} width={project.logo.width} height={project.logo.height} unoptimized /></span> : null}
-                    <span>View case ↗</span>
-                  </ProofLink>
-                  <div className={styles.projectMeta}><span>0{index + 1} / {project.year}</span><em>{project.discipline}</em></div>
-                  <h3>
-                    <ProofLink
-                      href={oilGasCasePath(project.slug)}
-                      sourceAssetId="oil-and-gas-industry"
-                      proofId={project.slug}
-                    >
-                      {project.company}<br /><span>{project.project}</span>
-                    </ProofLink>
-                  </h3>
-                  <p>{project.summary}</p>
-                  {project.scope ? <ul>{project.scope.map((item) => <li key={item}>{item}</li>)}</ul> : null}
-                </article>
-              ))}
-            </div>
-            {projectLogoCredits.length ? <p className={styles.logoCredits}>{projectLogoCredits.map((credit) => <a key={credit.href} href={credit.href}>{credit.text}</a>)}</p> : null}
-          </section>
-
-          <section className={styles.matrix} aria-labelledby="matrix-heading">
-            <div><p className={styles.kicker}><span>04</span> Discipline matrix</p><h2 id="matrix-heading">Find the work by operational discipline.</h2></div>
-            <ul>
-              {areas.map((area, index) => <li key={area.discipline}><span>0{index + 1}</span><h3>{area.discipline}</h3><div>{area.cases.map((project) => <ProofLink key={project.slug} sourceAssetId="oil-and-gas-discipline-matrix" proofId={project.slug} href={oilGasCasePath(project.slug)}>{project.company} · {project.year}<b>↗</b></ProofLink>)}</div></li>)}
-            </ul>
-          </section>
-
           <section className={styles.matrix} id="regional-hubs" aria-labelledby="regions-heading">
             <div>
-              <p className={styles.kicker}><span>05</span> Regional hubs &amp; markets</p>
+              <p className={styles.kicker}><span>03</span> Regional hubs &amp; markets</p>
               <h2 id="regions-heading">5 Regional Hubs. 25 Sovereign Energy Markets.</h2>
             </div>
             <div>

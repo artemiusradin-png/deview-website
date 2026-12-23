@@ -169,7 +169,7 @@ export const OIL_GAS_PAGES: SolutionPage[] = [
     ],
     proof: [
       { label: "EnerQuest: upstream production management pilot", href: "/case-studies/enerquest" },
-      { label: "Oil and gas projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Enterprise platforms service", href: "/services/enterprise-platforms" },
     ],
     faqs: [
@@ -191,7 +191,7 @@ export const OIL_GAS_PAGES: SolutionPage[] = [
       },
       {
         q: "Where can I see your oil and gas background?",
-        a: "The oil and gas page lists the team's project history from 2010 to 2020 in planning, control, engineering data and reporting. The EnerQuest case study shows an upstream production management pilot.",
+        a: "The oil and gas page describes the planning, control, engineering data and reporting systems we build. The EnerQuest case study shows an upstream production management pilot.",
       },
     ],
     assetId: "upstream-ops-spec",
