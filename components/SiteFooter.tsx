@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "@/components/SiteLink";
 import { useLocaleContext } from "@/lib/i18n/locale-context";
 import { LEGAL_ENTITY, OFFICES, SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
@@ -73,6 +74,22 @@ const GROUPS: FooterGroup[][] = [
 /** Contact form plus footer. `hideCta` drops the form on pages that have their own. */
 export function SiteFooter({ hideCta = false }: { hideCta?: boolean; rootPrefix?: string }) {
   const { localePath, tx } = useLocaleContext();
+  const groups = useRef<HTMLElement>(null);
+
+  // Lists fold up on phones. They are open in the HTML, so crawlers and visitors without JavaScript see every link.
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 640px)");
+    const fold = () =>
+      groups.current?.querySelectorAll("details").forEach((group) => {
+        group.open = !phone.matches;
+        const summary = group.querySelector("summary");
+        if (summary) summary.tabIndex = phone.matches ? 0 : -1;
+      });
+    fold();
+    phone.addEventListener("change", fold);
+    return () => phone.removeEventListener("change", fold);
+  }, []);
+
   return (
     <>
       {hideCta ? null : <ContactSection />}
@@ -87,14 +104,14 @@ export function SiteFooter({ hideCta = false }: { hideCta?: boolean; rootPrefix?
             <a href={`mailto:${SITE_INQUIRY_EMAIL}`}>{SITE_INQUIRY_EMAIL}</a>
             <a href="https://www.linkedin.com/company/115044062" target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> ({tx("opens in a new tab")})</span></a>
           </div>
-          <nav className={styles.columns} aria-label={tx("Footer")}>
+          <nav ref={groups} className={styles.columns} aria-label={tx("Footer")}>
             {GROUPS.map((column) => (
               <div key={column[0].title}>
                 {column.map((group) => (
-                  <div key={group.title} className={styles.group}>
-                    <h2>{tx(group.title)}</h2>
+                  <details key={group.title} className={styles.group} open>
+                    <summary><h2>{tx(group.title)}</h2></summary>
                     <ul>{group.links.map((link) => <li key={link.href}><Link href={localePath(link.href)}>{tx(link.text)}</Link></li>)}</ul>
-                  </div>
+                  </details>
                 ))}
               </div>
             ))}

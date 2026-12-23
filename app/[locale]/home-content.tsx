@@ -10,7 +10,7 @@ import { HorizontalAccordion, type AccordionPanel } from "@/components/site/Hori
 import { Feedback, FullPhoto, StickyExpertise } from "@/components/site/ScrollSections";
 import { ServiceGraphic } from "@/components/site/ServiceGraphic";
 import { StoryAccordion, type Story } from "@/components/site/StoryAccordion";
-import { WebCases } from "@/components/site/WebCases";
+import { MarketingBand } from "@/components/marketing/MarketingBand";
 import { CaseCard } from "@/components/site/modules";
 import { Arrow, Pill, SectionHead } from "@/components/site/ui";
 import { INSIGHT_ARTICLES } from "@/lib/insights";
@@ -18,7 +18,7 @@ import { toCaseCard } from "@/lib/case-cards";
 import { CASE_LIBRARY } from "@/lib/case-studies";
 import { ENERGY_EXPERTISE } from "@/lib/energy";
 import { T, useLocaleContext } from "@/lib/i18n/locale-context";
-import { NAV_INDUSTRIES, NAV_SERVICES, NAV_WEB } from "@/lib/site-nav";
+import { NAV_INDUSTRIES, NAV_SERVICES } from "@/lib/site-nav";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import styles from "./home.module.css";
 
@@ -218,13 +218,7 @@ export function HomeContent({ heroVideoSrc, heroVideoPoster }: { heroVideoSrc: s
 
         <Feedback items={TESTIMONIALS} />
 
-        <section id="web" className={styles.section} aria-labelledby="web-title">
-          <SectionHead id="web-title" label={NAV_WEB.name} title="Websites that bring you customers" aside={<Pill href={localePath(NAV_WEB.href)} tone="soft"><T>Explore Deview Web</T></Pill>} />
-          <ul className={styles.webItems}>
-            {NAV_WEB.items.map((item) => <li key={item.name}><strong><T>{item.name}</T></strong><T>{item.line}</T></li>)}
-          </ul>
-          <WebCases />
-        </section>
+        <MarketingBand />
 
         <FullPhoto
           image="/images/site/fields.webp"

@@ -18,7 +18,7 @@ const COUNTRY_LOCALE: Record<string, Locale> = { DE: "de", AT: "de", CH: "de", L
 export const localeForCountry = (country: string | null): Locale => (country && COUNTRY_LOCALE[country]) || "en";
 
 /** Pages with translated copy (path without the language). The rest keep an English body inside a translated frame. */
-const TRANSLATED = /^$|^(services|case-studies)(\/[^/]+)?$|^(about|contact|how-we-work|faq|stack)$|^industries\/[^/]+$/;
+const TRANSLATED = /^$|^(services|case-studies)(\/[^/]+)?$|^(about|marketing|contact|how-we-work|faq|stack)$|^industries\/[^/]+$/;
 export const isTranslated = (path: string) => TRANSLATED.test(path.replace(/[?#].*$/, "").replace(/^\/|\/$/g, ""));
 
 /** "/de/services" → { locale: "de", path: "/services" } */

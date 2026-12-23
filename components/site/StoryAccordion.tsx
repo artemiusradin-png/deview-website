@@ -32,7 +32,7 @@ export function StoryAccordion({ stories, label }: { stories: Story[]; label: st
             </div>
             <div className={styles.caption}>
               {client}
-              {open ? <><p>{tx(story.line)}</p><Link href={story.href}>{tx("View case study")} <Arrow /></Link></> : null}
+              {open ? <><p>{tx(story.line)}</p><Link href={story.href} style={{ paddingBlock: 10 }}>{tx("View case study")} <Arrow /></Link></> : null}
             </div>
           </article>
         );

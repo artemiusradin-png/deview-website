@@ -178,7 +178,7 @@ export function SiteHeader() {
           <>
             <ul className={styles.categories}>
               {NAV_ALL_SERVICES.map((item) => (
-                <li key={item.id}>
+                <li key={item.id} data-branch={item.id === "marketing" ? "" : undefined}>
                   <Link href={localePath(item.href)} data-active={item.id === activeService.id} onPointerEnter={() => setService(item.id)} onFocus={() => setService(item.id)} onClick={close}>
                     <strong>{tx(item.name)}</strong><span>{tx(item.title)}</span>
                   </Link>

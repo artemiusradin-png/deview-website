@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       // ROI calculator removed; old links and search results redirect to contact.
       { source: "/roi-calculator", destination: "/en/contact", permanent: true },
       { source: "/en/roi-calculator", destination: "/en/contact", permanent: true },
+      // Deview Web became Deview Marketing.
+      { source: "/services/web", destination: "/en/marketing", permanent: true },
+      { source: "/:locale(en|de|zh-hk)/services/web", destination: "/:locale/marketing", permanent: true },
       // Oil & gas project pages removed; old links and search results go to the industry page.
       ...[
         "gazprom-neft-project-scheduling-control-system",

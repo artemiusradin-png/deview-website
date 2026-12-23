@@ -13,20 +13,21 @@ export const NAV_SERVICES = SERVICE_LINES.map((line) => {
   };
 });
 
-/** The web studio: websites, search and marketing. Listed after the engineering services. */
-export const NAV_WEB = {
-  id: "web",
-  name: "Deview Web",
-  title: "Web design, websites, SEO and marketing.",
-  href: "/services/web",
+/** Deview Marketing is presented as its own branch, with its own pages and look. */
+export const NAV_MARKETING = {
+  id: "marketing",
+  name: "Deview Marketing",
+  title: "Our marketing branch: stories, films, content and reach.",
+  href: "/marketing",
   items: [
-    { name: "Web design", line: "Structure, copy and visual design for your company." },
-    { name: "Websites", line: "Fast sites your team can edit without a developer." },
-    { name: "SEO", line: "Found on Google and quoted in AI answers." },
-    { name: "Marketing", line: "Landing pages, content and campaigns that bring enquiries." },
+    { name: "Storytelling", line: "The one story your whole company can tell." },
+    { name: "Content and filming", line: "Films, photos, posts and articles." },
+    { name: "SEO and GEO", line: "Found on Google and quoted in AI answers." },
+    { name: "Social media and ads", line: "Channels and campaigns, planned and run." },
+    { name: "Web design", line: "Fast websites in several languages." },
   ],
 };
-export const NAV_ALL_SERVICES = [...NAV_SERVICES, NAV_WEB];
+export const NAV_ALL_SERVICES = [...NAV_SERVICES, NAV_MARKETING];
 
 export type NavIndustry = {
   id: string;

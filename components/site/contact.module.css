@@ -21,6 +21,7 @@
 .actions button:disabled { opacity: 0.6; }
 .section a { color: inherit; }
 .actions a, .feedback a { color: #fff; }
+.actions a { padding: 10px 0; }
 .feedback p { margin: 0; color: #ffc933; }
 .nextSide { padding: 104px var(--gutter) 88px 72px; background: #f3f1ec; color: #171207; }
 .nextSide ol { margin: 48px 0 0; padding: 0; list-style: none; }
