@@ -197,7 +197,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     ],
     proof: [
       { label: "EnerQuest: upstream production management pilot", href: "/case-studies/enerquest" },
-      { label: "Oil and gas projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Upstream production management system", href: "/solutions/upstream-production-management-system" },
     ],
     faqs: [
@@ -424,7 +424,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas engineering data projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "EnerQuest: subsurface review views in an upstream pilot", href: "/case-studies/enerquest" },
       { label: "Data engineering and analytics", href: "/services/data-engineering" },
     ],
@@ -652,7 +652,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "AgroPlatforma: Flutter field app", href: "/case-studies/agroplatforma" },
       { label: "Upstream production management system", href: "/solutions/upstream-production-management-system" },
     ],
@@ -881,7 +881,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Enterprise platforms service", href: "/services/enterprise-platforms" },
       { label: "Permit to work and HSE management system", href: "/solutions/permit-to-work-and-hse-management-system" },
     ],
@@ -1110,7 +1110,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
       },
     ],
     proof: [
-      { label: "Oil and gas projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Enterprise platforms service", href: "/services/enterprise-platforms" },
       { label: "Asset integrity management system", href: "/solutions/asset-integrity-management-system" },
     ],

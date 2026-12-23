@@ -16,6 +16,21 @@ const nextConfig: NextConfig = {
       // ROI calculator removed; old links and search results redirect to contact.
       { source: "/roi-calculator", destination: "/en/contact", permanent: true },
       { source: "/en/roi-calculator", destination: "/en/contact", permanent: true },
+      // Oil & gas project pages removed; old links and search results go to the industry page.
+      ...[
+        "gazprom-neft-project-scheduling-control-system",
+        "tomskneft-project-management-system",
+        "lukoil-engineering-engineering-data-management-system",
+        "joc-vietgazprom-planning-control-system",
+        "gazprom-international-planning-control-system",
+        "gazprom-international-management-reporting-analytics-portal",
+      ].flatMap((slug) =>
+        ["", "/en"].map((prefix) => ({
+          source: `${prefix}/industries/oil-and-gas/${slug}`,
+          destination: "/en/industries/oil-and-gas",
+          permanent: true,
+        })),
+      ),
     ];
   },
 };

@@ -655,7 +655,7 @@ export const AI_INDUSTRIAL_PAGES: SolutionPage[] = [
     ],
     proof: [
       { label: "AI and machine learning development", href: "/services/ai-development" },
-      { label: "Oil and gas projects, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Drilling and well operations reporting", href: "/solutions/drilling-and-well-operations-reporting" },
     ],
     faqs: [

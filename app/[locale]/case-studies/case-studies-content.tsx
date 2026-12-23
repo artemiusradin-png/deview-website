@@ -192,11 +192,12 @@ function CaseLibrary({ search, hash }: { search: string; hash: string }) {
   const requestedService = params.get("service") ?? "";
   const service = CASE_SERVICES.includes(requestedService) ? requestedService : "";
   const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-  const filtered = SECONDARY_CASES.filter((c) => {
+  const hasFilters = Boolean(query || industry || service);
+  // Filters search every project; the default view skips the ones already featured above.
+  const filtered = (hasFilters ? CASE_LIBRARY : SECONDARY_CASES).filter((c) => {
     const text = [c.company, c.industry, c.headline, c.searchText, ...c.services].join(" ").toLocaleLowerCase();
     return (!industry || c.industry === industry) && (!service || c.services.includes(service)) && terms.every((term) => text.includes(term));
   });
-  const hasFilters = Boolean(query || industry || service);
 
   function updateFilters(changes: { q?: string; industry?: string; service?: string }) {
     const next = new URL(window.location.href);
@@ -234,7 +235,7 @@ function CaseLibrary({ search, hash }: { search: string; hash: string }) {
             <div className="case-library-results-bar"><p role="status" aria-live="polite" aria-atomic="true"><strong>{filtered.length}</strong> {filtered.length === 1 ? "case study" : "case studies"}{hasFilters ? " found" : " beyond the featured work"}</p>{hasFilters ? <button type="button" className="case-clear" onClick={clearFilters}>Clear filters <X size={15} aria-hidden="true" /></button> : <span>Ideas put into practice.</span>}</div>
             <div id="case-library-results" className="case-library-grid">
               {filtered.map((c, i) => <article className="case-library-card" key={c.id}><Link href={c.href} className="case-library-card-link"><div className="case-library-card-media case-split"><span className="case-split-logo">{c.logo ? <><Image src={c.logo.src} alt={c.logo.alt} width={c.logo.width} height={c.logo.height} unoptimized style={c.logo.width < 80 ? { maxWidth: c.logo.width * 1.4, maxHeight: c.logo.height * 1.4 } : undefined} />{c.logo.width < 80 ? <span className="case-split-name" aria-hidden="true">{c.company}</span> : null}</> : <span className="case-split-name">{c.company}</span>}{c.year ? <span className="case-library-year">Project archive · {c.year}</span> : null}</span>{c.image ? <span className="case-split-art"><Image src={c.image.replace("/covers/", "/covers/half/")} alt={c.imageAlt ?? ""} fill sizes="(max-width: 640px) 50vw, (max-width: 1000px) 25vw, 17vw" loading={i < 3 ? "eager" : "lazy"} /></span> : null}<span className="case-library-card-arrow" aria-hidden="true"><ArrowUpRight size={22} /></span></div><div className="case-library-card-body"><p className="case-library-company">{c.company}</p><h3>{c.headline}</h3><div className="case-library-tags"><span>{c.industry}</span><span>{service || c.services[0]}</span></div><span className="case-library-read">View case study <ArrowUpRight size={16} aria-hidden="true" /></span></div></Link></article>)}
-              {(!hasFilters || filtered.some((c) => c.company === "Gazprom Neft")) && (
+              {!hasFilters && (
                 <article className="case-library-card case-library-card-others" key="others">
                   <Link href="/en/contact" className="case-library-card-link">
                     <div className="case-library-card-media case-split">

@@ -53,7 +53,7 @@ export const TIER_2_MARKETS: Record<string, MarketPageData> = {
       assetContext: "Supergiant onshore sandstone and carbonate reservoirs (Rumaila, West Qurna 1 & 2, Zubair, Halfaya), central degassing stations (CDS), and Fao export terminal.",
       connectivity: "Variable commercial fiber; reliance on private wireless links and satellite terminals prone to weather interference.",
       dataGovernance: "Ministry of Oil directives regarding sovereign ownership of national reservoir data and petroleum extraction records.",
-      partnerEcosystem: "Ministry of Oil, Basra Oil Company (BOC), Dhi Qar Oil Company, Missan Oil Company, and international consortia (bp, PetroChina, Eni, TotalEnergies, Lukoil)."
+      partnerEcosystem: "Ministry of Oil, Basra Oil Company (BOC), Dhi Qar Oil Company, Missan Oil Company, and international consortia (bp, PetroChina, Eni, TotalEnergies)."
     },
     deploymentAndSovereignty: {
       legalMandate: "Iraqi authorities treat hydrocarbon data as state-controlled; operators commonly host it on-premise or in a vetted environment. Confirm the current position with local counsel.",

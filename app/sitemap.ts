@@ -3,12 +3,7 @@ import { MARKET_SLUGS } from "@/lib/markets";
 import { PRODUCTION_CASES } from "@/lib/case-studies";
 import { SERVICE_PAGES, servicePagePath } from "@/lib/service-pages";
 import { SOLUTION_PAGES, publishedHubs, solutionPath } from "@/lib/solutions";
-import {
-  OIL_GAS_CASE_SLUGS,
-  OIL_GAS_HUB_PATH,
-  OIL_GAS_PAGES_UPDATED,
-  oilGasCasePath,
-} from "@/lib/oil-gas-cases";
+import { OIL_GAS_HUB_PATH, OIL_GAS_PAGES_UPDATED } from "@/lib/oil-gas/hub";
 import { getAllRegions } from "@/lib/oil-gas/regions";
 import { getAllMarkets } from "@/lib/oil-gas/markets";
 import { getAllArticles } from "@/lib/oil-gas/insights";
@@ -65,10 +60,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}${OIL_GAS_HUB_PATH}`,
       lastModified: OIL_GAS_PAGES_UPDATED,
     },
-    ...OIL_GAS_CASE_SLUGS.map((slug) => ({
-      url: `${SITE_URL}${oilGasCasePath(slug)}`,
-      lastModified: OIL_GAS_PAGES_UPDATED,
-    })),
   ];
 
   const servicePages = SERVICE_PAGES.map((page) => ({

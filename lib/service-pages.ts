@@ -169,7 +169,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     stack: ["PostgreSQL", "SQL databases", "Power BI", "Tableau", "Looker", "Docker"],
     proof: [
-      { label: "Planning, control and reporting systems for oil & gas, 2010 to 2020", href: "/industries/oil-and-gas" },
+      { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Loan portfolio and borrower reporting for Hong Kong lenders", href: "/case-studies/covenant-desk" },
     ],
     leadMagnet: {
