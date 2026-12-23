@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import type { LeadMagnetResource } from "@/lib/oil-gas/resources";
 import {
   emitAnalyticsEvent,
@@ -123,7 +123,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
           style={{
             padding: "36px",
             background: "#fff",
-            border: "1px solid var(--ds-line, #ded5c5)",
+            border: "1px solid var(--ds-line, #dcd8cf)",
             marginBottom: "48px",
           }}
         >
@@ -132,7 +132,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
               fontSize: "11px",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "var(--ds-accent, #ff3b00)",
+              color: "#806000",
               fontWeight: 700,
               marginBottom: "8px",
             }}
@@ -159,8 +159,8 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                 key={qIdx}
                 style={{
                   padding: "20px",
-                  background: "var(--ds-canvas, #fbf7ee)",
-                  border: "1px solid var(--ds-line, #ded5c5)",
+                  background: "var(--ds-canvas, #fafaf8)",
+                  border: "1px solid var(--ds-line, #dcd8cf)",
                 }}
               >
                 <div
@@ -209,7 +209,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                           padding: "12px 16px",
                           background: isSelected ? "var(--ds-ink, #12100e)" : "#fff",
                           color: isSelected ? "#fff" : "var(--ds-ink, #12100e)",
-                          border: `1px solid ${isSelected ? "var(--ds-ink, #12100e)" : "var(--ds-line, #ded5c5)"}`,
+                          border: `1px solid ${isSelected ? "var(--ds-ink, #12100e)" : "var(--ds-line, #dcd8cf)"}`,
                           cursor: "pointer",
                           fontSize: "13px",
                           lineHeight: 1.5,
@@ -226,7 +226,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                             fontSize: "11px",
                             fontWeight: 700,
                             padding: "2px 8px",
-                            background: isSelected ? "var(--ds-accent, #ff3b00)" : "rgba(18, 16, 14, 0.05)",
+                            background: isSelected ? "var(--ds-accent, #ffc933)" : "rgba(18, 16, 14, 0.05)",
                             color: isSelected ? "#fff" : "var(--ds-muted, #726b5f)",
                           }}
                         >
@@ -246,7 +246,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
               marginTop: "28px",
               padding: "24px",
               background: "rgba(255, 59, 0, 0.04)",
-              border: "1px solid var(--ds-accent, #ff3b00)",
+              border: "1px solid var(--ds-accent, #ffc933)",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -255,7 +255,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
             }}
           >
             <div>
-              <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--ds-accent, #ff3b00)" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#806000" }}>
                 YOUR READINESS BENCHMARK
               </div>
               <div style={{ fontSize: "28px", fontWeight: 600, color: "var(--ds-ink, #12100e)", marginTop: "4px" }}>
@@ -280,7 +280,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
             fontSize: "11px",
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "var(--ds-accent, #ff3b00)",
+            color: "#806000",
             fontWeight: 700,
             marginBottom: "8px",
           }}
@@ -305,7 +305,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
               style={{
                 padding: "28px",
                 background: "#fff",
-                border: "1px solid var(--ds-line, #ded5c5)",
+                border: "1px solid var(--ds-line, #dcd8cf)",
               }}
             >
               <h3 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: "var(--ds-ink, #12100e)" }}>
@@ -332,7 +332,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
         style={{
           padding: "48px 36px",
           background: "#fff",
-          border: "2px solid var(--ds-accent, #ff3b00)",
+          border: "2px solid var(--ds-accent, #ffc933)",
           marginBottom: "56px",
         }}
       >
@@ -342,7 +342,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
               fontSize: "11px",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "var(--ds-accent, #ff3b00)",
+              color: "#806000",
               fontWeight: 700,
               marginBottom: "8px",
             }}
@@ -404,7 +404,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                   alignItems: "center",
                   gap: "10px",
                   padding: "14px 32px",
-                  background: "var(--ds-accent, #ff3b00)",
+                  background: "var(--ds-accent, #ffc933)",
                   color: "#fff",
                   fontSize: "13px",
                   letterSpacing: "0.08em",
@@ -431,9 +431,9 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                     style={{
                       width: "100%",
                       padding: "12px 14px",
-                      border: "1px solid var(--ds-line, #ded5c5)",
+                      border: "1px solid var(--ds-line, #dcd8cf)",
                       fontSize: "14px",
-                      background: "var(--ds-canvas, #fbf7ee)",
+                      background: "var(--ds-canvas, #fafaf8)",
                       boxSizing: "border-box",
                     }}
                   />
@@ -450,9 +450,9 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                     style={{
                       width: "100%",
                       padding: "12px 14px",
-                      border: "1px solid var(--ds-line, #ded5c5)",
+                      border: "1px solid var(--ds-line, #dcd8cf)",
                       fontSize: "14px",
-                      background: "var(--ds-canvas, #fbf7ee)",
+                      background: "var(--ds-canvas, #fafaf8)",
                       boxSizing: "border-box",
                     }}
                   />
@@ -471,9 +471,9 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                   style={{
                     width: "100%",
                     padding: "12px 14px",
-                    border: "1px solid var(--ds-line, #ded5c5)",
+                    border: "1px solid var(--ds-line, #dcd8cf)",
                     fontSize: "14px",
-                    background: "var(--ds-canvas, #fbf7ee)",
+                    background: "var(--ds-canvas, #fafaf8)",
                     boxSizing: "border-box",
                   }}
                 />
@@ -488,7 +488,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                 style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0, pointerEvents: "none" }}
               />
 
-              <div style={{ padding: "12px 14px", background: "rgba(18, 16, 14, 0.03)", border: "1px solid var(--ds-line, #ded5c5)", fontSize: "12px", color: "var(--ds-muted, #555047)", lineHeight: 1.5 }}>
+              <div style={{ padding: "12px 14px", background: "rgba(18, 16, 14, 0.03)", border: "1px solid var(--ds-line, #dcd8cf)", fontSize: "12px", color: "var(--ds-muted, #555047)", lineHeight: 1.5 }}>
                 Workbook file delivery is immediate. Your work email is used solely to transmit the spreadsheet workbook download link.
               </div>
 
@@ -517,7 +517,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
                 style={{
                   marginTop: "8px",
                   padding: "16px 32px",
-                  background: "var(--ds-accent, #ff3b00)",
+                  background: "var(--ds-accent, #ffc933)",
                   color: "#fff",
                   fontSize: "13px",
                   letterSpacing: "0.08em",
@@ -575,7 +575,7 @@ export function ResourceInteractiveView({ resource, locale }: Props) {
             alignItems: "center",
             gap: "10px",
             padding: "16px 36px",
-            background: "var(--ds-accent, #ff3b00)",
+            background: "var(--ds-accent, #ffc933)",
             color: "#fff",
             fontSize: "13px",
             letterSpacing: "0.08em",

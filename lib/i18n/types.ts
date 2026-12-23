@@ -1,1 +1,1 @@
-export type Locale = "en";
+export type Locale = "en" | "de" | "zh-hk";

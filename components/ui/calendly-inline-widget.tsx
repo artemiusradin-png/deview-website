@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/lib/i18n/locale-context";
 import { useRef } from "react";
 import Script from "next/script";
 import { SITE_BOOKING_URL } from "@/lib/site-contact";
@@ -52,7 +53,7 @@ export function CalendlyInlineWidget() {
         className="booking-calendar mt-6 h-[700px] w-full overflow-hidden rounded-2xl border border-[var(--white-20)]"
       >
         <div className="flex h-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[var(--white-40)]">
-          Loading calendar…
+          <T>Loading calendar…</T>
         </div>
       </div>
     </>

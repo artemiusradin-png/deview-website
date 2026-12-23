@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useLocaleContext } from "@/lib/i18n/locale-context";
 import styles from "./solutions.module.css";
 

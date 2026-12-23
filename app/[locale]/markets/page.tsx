@@ -1,6 +1,6 @@
 import { withSocialMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageIntro } from "@/components/PageIntro";
 import { SubpageNav } from "@/components/SubpageNav";

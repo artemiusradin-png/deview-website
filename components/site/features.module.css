@@ -1,0 +1,27 @@
+.rows { display: grid; gap: 112px; margin: 112px var(--gutter) 0; }
+.row { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(40px, 6vw, 112px); }
+.row:nth-child(even) .stage { order: 2; }
+.row:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+.row:nth-child(even) .text { padding-left: calc(var(--col) / 2); }
+.stage { position: relative; display: grid; place-items: center; min-height: 560px; padding: 40px; overflow: hidden; border-radius: 7px; }
+.stage[data-tone="0"] { background: radial-gradient(90% 90% at 90% 0%, #ffb400, transparent 60%), radial-gradient(80% 80% at 0% 100%, #c45a00, transparent 62%), #1a1206; }
+.stage[data-tone="1"] { background: radial-gradient(90% 100% at 10% 10%, #0d4a52, transparent 65%), radial-gradient(90% 90% at 100% 100%, #d9b45a, transparent 60%), #0b2329; }
+.stage[data-tone="2"] { background: radial-gradient(80% 90% at 100% 20%, #ffd766, transparent 60%), radial-gradient(90% 90% at 0% 90%, #e9dcc0, transparent 65%), #c9a75a; }
+.phone { position: relative; display: block; height: 520px; aspect-ratio: 660 / 1402; filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.45)); }
+.phone img { object-fit: contain; }
+.screen { position: relative; display: block; width: 100%; max-width: 680px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 8px; box-shadow: 0 30px 70px rgb(0 0 0 / 0.4); }
+.screen img { object-fit: cover; object-position: left top; }
+.text > span { color: #b9b3a6; font-family: var(--font-serif), Georgia, serif; font-size: 64px; font-weight: 300; line-height: 1; }
+.text h2 { max-width: 18ch; margin: 34px 0 0; font-family: var(--font-serif), Georgia, var(--font-cjk), serif; font-size: clamp(30px, 2.9vw, 44px); font-weight: 300; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.text p { max-width: 40ch; margin: 20px 0 0; color: #4c473d; font-size: 18px; line-height: 1.6; }
+.text small { display: block; margin-top: 26px; padding-top: 16px; border-top: 1px solid #dcd8cf; color: #5f5a50; font-size: 15px; }
+@media (max-width: 900px) {
+  .rows { gap: 64px; margin-top: 64px; }
+  .row, .row:nth-child(even) { grid-template-columns: 1fr; gap: 26px; }
+  .row:nth-child(even) .stage { order: 0; }
+  .row:nth-child(even) .text { padding-left: 0; }
+  .stage { min-height: 380px; padding: 28px 18px; }
+  .phone { height: 420px; }
+  .text > span { display: none; }
+  .text h2 { margin-top: 0; }
+}

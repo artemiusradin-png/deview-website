@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SubpageNav } from "@/components/SubpageNav";
@@ -101,7 +101,7 @@ export default async function LeadMagnetResourcePage({ params }: PageProps) {
       <main
         style={{
           minHeight: "100vh",
-          background: "var(--ds-canvas, #fbf7ee)",
+          background: "var(--ds-canvas, #fafaf8)",
           color: "var(--ds-ink, #12100e)",
           padding: "calc(5.5rem + env(safe-area-inset-top)) 0 max(4rem,env(safe-area-inset-bottom))",
         }}
@@ -133,7 +133,7 @@ export default async function LeadMagnetResourcePage({ params }: PageProps) {
           </nav>
 
           {/* Header */}
-          <header style={{ paddingBottom: "36px", borderBottom: "1px solid var(--ds-line, #ded5c5)" }}>
+          <header style={{ paddingBottom: "36px", borderBottom: "1px solid var(--ds-line, #dcd8cf)" }}>
             <div
               style={{
                 display: "flex",
@@ -143,15 +143,15 @@ export default async function LeadMagnetResourcePage({ params }: PageProps) {
                 fontSize: "11px",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "var(--ds-accent, #ff3b00)",
+                color: "#806000",
                 fontWeight: 600,
                 marginBottom: "16px",
               }}
             >
               <span>{resource.id} WORKBOOK</span>
-              <span style={{ color: "var(--ds-line, #ded5c5)" }}>•</span>
+              <span style={{ color: "var(--ds-line, #dcd8cf)" }}>•</span>
               <span style={{ color: "var(--ds-muted, #726b5f)" }}>{resource.buyerStage}</span>
-              <span style={{ color: "var(--ds-line, #ded5c5)" }}>•</span>
+              <span style={{ color: "var(--ds-line, #dcd8cf)" }}>•</span>
               <span style={{ color: "var(--ds-muted, #726b5f)" }}>{resource.format}</span>
             </div>
 

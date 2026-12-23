@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SubpageNav } from "@/components/SubpageNav";
@@ -118,7 +118,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
       <main
         style={{
           minHeight: "100vh",
-          background: "var(--ds-canvas, #fbf7ee)",
+          background: "var(--ds-canvas, #fafaf8)",
           color: "var(--ds-ink, #12100e)",
           padding: "calc(5.5rem + env(safe-area-inset-top)) 0 max(4rem,env(safe-area-inset-bottom))",
         }}
@@ -150,7 +150,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
           </nav>
 
           {/* Article Header */}
-          <header style={{ marginBottom: "40px", borderBottom: "1px solid var(--ds-line, #ded5c5)", paddingBottom: "36px" }}>
+          <header style={{ marginBottom: "40px", borderBottom: "1px solid var(--ds-line, #dcd8cf)", paddingBottom: "36px" }}>
             <div
               style={{
                 display: "flex",
@@ -160,17 +160,17 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                 fontSize: "11px",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "var(--ds-accent, #ff3b00)",
+                color: "#806000",
                 fontWeight: 600,
                 marginBottom: "16px",
               }}
             >
               <span>{article.id} • {article.category}</span>
-              <span style={{ color: "var(--ds-line, #ded5c5)" }}>•</span>
+              <span style={{ color: "var(--ds-line, #dcd8cf)" }}>•</span>
               <span style={{ color: "var(--ds-muted, #726b5f)" }}>{article.readingTime}</span>
-              <span style={{ color: "var(--ds-line, #ded5c5)" }}>•</span>
+              <span style={{ color: "var(--ds-line, #dcd8cf)" }}>•</span>
               <span style={{ color: "var(--ds-muted, #726b5f)" }}>Published {article.publishedAt}</span>
-              <span style={{ color: "var(--ds-line, #ded5c5)" }}>•</span>
+              <span style={{ color: "var(--ds-line, #dcd8cf)" }}>•</span>
               <span style={{ color: "var(--ds-muted, #726b5f)" }}>Reviewed {article.lastReviewed}</span>
             </div>
 
@@ -237,8 +237,8 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
             style={{
               padding: "24px 28px",
               background: "#fff",
-              border: "1px solid var(--ds-line, #ded5c5)",
-              borderLeft: "4px solid var(--ds-accent, #ff3b00)",
+              border: "1px solid var(--ds-line, #dcd8cf)",
+              borderLeft: "4px solid var(--ds-accent, #ffc933)",
               marginBottom: "48px",
             }}
           >
@@ -247,7 +247,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                 fontSize: "10px",
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "var(--ds-accent, #ff3b00)",
+                color: "#806000",
                 fontWeight: 700,
                 marginBottom: "6px",
               }}
@@ -272,7 +272,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
             style={{
               padding: "20px 24px",
               background: "rgba(18, 16, 14, 0.02)",
-              border: "1px solid var(--ds-line, #ded5c5)",
+              border: "1px solid var(--ds-line, #dcd8cf)",
               marginBottom: "48px",
             }}
           >
@@ -344,8 +344,8 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                       border: "1px solid",
                       borderColor:
                         sec.callout.type === "warning"
-                          ? "var(--ds-accent, #ff3b00)"
-                          : "var(--ds-line, #ded5c5)",
+                          ? "var(--ds-accent, #ffc933)"
+                          : "var(--ds-line, #dcd8cf)",
                       borderLeftWidth: "4px",
                     }}
                   >
@@ -357,7 +357,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                         fontWeight: 700,
                         color:
                           sec.callout.type === "warning"
-                            ? "var(--ds-accent, #ff3b00)"
+                            ? "var(--ds-accent, #ffc933)"
                             : "var(--ds-muted, #726b5f)",
                         marginBottom: "6px",
                       }}
@@ -379,7 +379,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
               marginTop: "56px",
               padding: "36px",
               background: "#fff",
-              border: "1px solid var(--ds-line, #ded5c5)",
+              border: "1px solid var(--ds-line, #dcd8cf)",
             }}
           >
             <div
@@ -387,7 +387,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                 fontSize: "11px",
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "var(--ds-accent, #ff3b00)",
+                color: "#806000",
                 fontWeight: 700,
                 marginBottom: "8px",
               }}
@@ -410,8 +410,8 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "16px 20px",
-                    background: "var(--ds-canvas, #fbf7ee)",
-                    border: "1px solid var(--ds-line, #ded5c5)",
+                    background: "var(--ds-canvas, #fafaf8)",
+                    border: "1px solid var(--ds-line, #dcd8cf)",
                     textDecoration: "none",
                     color: "var(--ds-ink, #12100e)",
                     fontSize: "14px",
@@ -419,14 +419,14 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                   }}
                 >
                   <span>{bridge.label}</span>
-                  <span style={{ color: "var(--ds-accent, #ff3b00)", fontWeight: 700 }}>→</span>
+                  <span style={{ color: "#806000", fontWeight: 700 }}>→</span>
                 </Link>
               ))}
             </div>
           </section>
 
           {/* Citations & References */}
-          <section style={{ marginTop: "48px", borderTop: "1px solid var(--ds-line, #ded5c5)", paddingTop: "32px" }}>
+          <section style={{ marginTop: "48px", borderTop: "1px solid var(--ds-line, #dcd8cf)", paddingTop: "32px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
               <h4
                 style={{
@@ -458,7 +458,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                         href={cite.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ color: "var(--ds-accent, #ff3b00)", textDecoration: "underline", fontWeight: 500 }}
+                        style={{ color: "#806000", textDecoration: "underline", fontWeight: 500 }}
                       >
                         Official Source ↗
                       </a>
@@ -512,7 +512,7 @@ export default async function TechnicalInsightArticlePage({ params }: PageProps)
                 alignItems: "center",
                 gap: "10px",
                 padding: "16px 36px",
-                background: "var(--ds-accent, #ff3b00)",
+                background: "var(--ds-accent, #ffc933)",
                 color: "#fff",
                 fontSize: "13px",
                 letterSpacing: "0.08em",

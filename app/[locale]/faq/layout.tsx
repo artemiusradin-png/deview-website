@@ -1,12 +1,10 @@
-import { withSocialMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/i18n/server";
 import type { ReactNode } from "react";
 
-export const metadata: Metadata = withSocialMetadata({
+export const generateMetadata = pageMetadata("/faq", {
   title: "FAQ | Deview",
   description:
     "Questions we answer before every engagement: process, data and security, AI performance and reliability, and what happens after deployment.",
-  alternates: { canonical: "/en/faq" },
 });
 
 export default function FaqLayout({ children }: { children: ReactNode }) {

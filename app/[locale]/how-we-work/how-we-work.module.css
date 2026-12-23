@@ -114,7 +114,7 @@
 .phaseBody {
   margin-top: 24px;
   max-width: 42ch;
-  color: #655f54;
+  color: #5f5a50;
 }
 .phaseDiagram {
   grid-area: diagram;
@@ -123,8 +123,8 @@
   justify-content: center;
   min-height: 500px;
   padding: 40px;
-  background: #f3eee2;
-  border: 1px solid #d7cfbf;
+  background: #f6f5f1;
+  border: 1px solid #e4e1da;
   color: #171207;
 }
 .phaseDiagram svg {
@@ -142,10 +142,10 @@
 }
 .facts > div {
   padding-block: 18px;
-  border-top: 1px solid #d7cfbf;
+  border-top: 1px solid #e4e1da;
 }
 .facts > div:last-child {
-  border-bottom: 1px solid #d7cfbf;
+  border-bottom: 1px solid #e4e1da;
 }
 .facts dd {
   margin: 8px 0 0;
@@ -169,8 +169,8 @@
 .promiseGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #d7cfbf;
-  border-left: 1px solid #d7cfbf;
+  border-top: 1px solid #e4e1da;
+  border-left: 1px solid #e4e1da;
 }
 .promiseGrid > div {
   display: flex;
@@ -178,8 +178,8 @@
   gap: 40px;
   min-height: 220px;
   padding: 28px 28px 30px;
-  border-right: 1px solid #d7cfbf;
-  border-bottom: 1px solid #d7cfbf;
+  border-right: 1px solid #e4e1da;
+  border-bottom: 1px solid #e4e1da;
 }
 .promiseNumber {
   color: #806000;

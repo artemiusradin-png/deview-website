@@ -1,5 +1,6 @@
 "use client";
 
+import { sentenceCase } from "@/lib/i18n/translate";
 import { motion } from "framer-motion";
 import { useLocaleContext } from "@/lib/i18n/locale-context";
 import { PageIntro } from "@/components/PageIntro";
@@ -9,16 +10,13 @@ import { SiteFooter } from "@/components/SiteFooter";
 import styles from "./how-we-work.module.css";
 
 const reveal = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.15 },
 } as const;
 
-const phaseName = (label: string) =>
-  label.charAt(0) + label.slice(1).toLowerCase();
-
 export function HowWeWorkContent() {
-  const { dict } = useLocaleContext();
+  const { dict, tx } = useLocaleContext();
   const h = dict.howWeWorkPage;
   const marks: Record<string, { text: string; className?: string }> = {
     "01": { text: h.timelineMarks.start },
@@ -36,9 +34,9 @@ export function HowWeWorkContent() {
             label={h.sectionLabel}
             title={
               <>
-                From first idea
+                {tx("From first idea")}
                 <br />
-                to everyday work.
+                {tx("to everyday work.")}
               </>
             }
           >
@@ -66,7 +64,7 @@ export function HowWeWorkContent() {
                       <span className={styles.bar} aria-hidden="true" />
                       <span className={styles.phaseMeta}>{p.number}</span>
                       <span className={styles.phaseName}>
-                        {phaseName(p.label)}
+                        {sentenceCase(p.label)}
                       </span>
                     </a>
                   </li>
@@ -89,7 +87,7 @@ export function HowWeWorkContent() {
               <div className={styles.phaseHead}>
                 <div className={styles.kicker}>
                   <p className="section-label">
-                    {p.number} / {phaseName(p.label)}
+                    {p.number} / {sentenceCase(p.label)}
                   </p>
                 </div>
                 <h2 className={styles.phaseTitle}>{p.title}</h2>

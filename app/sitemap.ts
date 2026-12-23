@@ -9,6 +9,8 @@ import { getAllMarkets } from "@/lib/oil-gas/markets";
 import { getAllArticles } from "@/lib/oil-gas/insights";
 import { getAllResources } from "@/lib/oil-gas/resources";
 
+import { LOCALES, LOCALE_INFO, isTranslated } from "@/lib/i18n/routing";
+
 const SITE_URL = "https://deviewai.com";
 const SERVICE_PAGES_UPDATED = "2026-10-25";
 
@@ -35,6 +37,7 @@ const publicEnglishPaths = [
   "/resources/ai-security-checklist",
   "/resources/loan-management-system-checklist",
   "/services",
+  "/services/web",
   "/stack",
   "/use-cases",
   "/what-makes-it-enterprise",
@@ -104,7 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: "2026-10-27",
   }));
 
-  return [
+  const pages: MetadataRoute.Sitemap = [
     ...existingPages,
     ...servicePages,
     ...solutionPages,
@@ -116,4 +119,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...oilGasInsightPages,
     ...oilGasResourcePages,
   ];
+
+  // Translated pages are listed once per language, each naming the others.
+  return pages.flatMap((page) => {
+    const path = page.url.slice(`${SITE_URL}/en`.length);
+    if (!isTranslated(path)) return [page];
+    const languages = Object.fromEntries(LOCALES.map((l) => [LOCALE_INFO[l].tag, `${SITE_URL}/${l}${path}`]));
+    return LOCALES.map((l) => ({ ...page, url: `${SITE_URL}/${l}${path}`, alternates: { languages } }));
+  });
 }

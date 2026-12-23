@@ -7,7 +7,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useRouter } from "next/navigation";
 import { useLocaleContext } from "@/lib/i18n/locale-context";
 import styles from "./lead-magnet.module.css";

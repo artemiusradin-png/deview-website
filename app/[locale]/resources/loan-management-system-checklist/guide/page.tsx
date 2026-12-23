@@ -1,6 +1,6 @@
 import { withSocialMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { GatedGuide } from "@/components/LeadMagnet";
 import { SiteFooter } from "@/components/SiteFooter";
 import styles from "@/components/lead-magnet.module.css";

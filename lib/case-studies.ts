@@ -1,6 +1,6 @@
 import { en } from "@/lib/i18n/dict-en";
 
-export type CaseLogo = { src: string; width: number; height: number; alt: string };
+export type CaseLogo = { src: string; width: number; height: number; alt: string; /** White artwork, shown on a dark plate. */ onDark?: boolean };
 
 /** Client logos already on the site, shown on a plate over each card's work visual. */
 const COVENANT_LOGO: CaseLogo = { src: "/client-logos/covenant-desk.png", width: 1855, height: 427, alt: "Covenant Desk" };
@@ -8,9 +8,12 @@ const STOREPILOT_LOGO: CaseLogo = { src: "/client-logos/storepilot.svg", width: 
 const AGRO_ARENA_LOGO: CaseLogo = { src: "/client-logos/agro-arena.svg", width: 144, height: 48, alt: "Agro Arena" };
 const GRAND_FINANCE_LOGO: CaseLogo = { src: "/client-logos/grand-finance.png", width: 149, height: 47, alt: "Grand Finance" };
 const JETFANS_LOGO: CaseLogo = { src: "/client-logos/jetfans-eu.png", width: 181, height: 242, alt: "Jetfans" };
-const NEXTAIR_LOGO: CaseLogo = { src: "/client-logos/nextair.png", width: 50, height: 48, alt: "Nextair" };
+const NEXTAIR_LOGO: CaseLogo = { src: "/client-logos/nextair-wide.png", width: 626, height: 160, alt: "Nextair" };
 const ENERQUEST_LOGO: CaseLogo = { src: "/client-logos/enerquest.png", width: 383, height: 91, alt: "EnerQuest Energy" };
 const FIZKULTURA_LOGO: CaseLogo = { src: "/client-logos/fizkultura.png", width: 118, height: 79, alt: "Fizkultura" };
+const KK_CREDIT_LOGO: CaseLogo = { src: "/client-logos/kk-credit-white.png", width: 494, height: 86, alt: "KK Credit", onDark: true };
+const WAH_WEI_LOGO: CaseLogo = { src: "/client-logos/wah-wei-credit-white.png", width: 390, height: 137, alt: "Wah Wei Credit", onDark: true };
+const EVERY_SUCCESS_LOGO: CaseLogo = { src: "/client-logos/every-success-white.png", width: 400, height: 357, alt: "Every Success Credit", onDark: true };
 
 /** Screens from the demo films, for the "how the work looks" gallery on project pages. */
 const AGRO_GALLERY = [
@@ -21,31 +24,31 @@ const AGRO_GALLERY = [
 ];
 // Borrower names, loan IDs and lender labels are blurred in the two record screens.
 const PORTAL_GALLERY = [
-  { src: "/images/cases/grand-finance.jpg", alt: "The credit workflow reduced to one click" },
-  { src: "/images/cases/kk-credit.jpg", alt: "Inbound email parsed by AI into the portal" },
-  { src: "/images/cases/every-success-credit.jpg", alt: "AI risk analysis of a borrower, with personal data blurred" },
-  { src: "/images/cases/wah-wei-credit.jpg", alt: "The six AI layers of the portal" },
+  { src: "/images/cases/covenant-desk/ask-coven.webp", alt: "Ask Coven: staff ask about applications, clients and credit policy" },
+  { src: "/images/cases/covenant-desk/intake.webp", alt: "Intake: e-mail requests become credit applications" },
+  { src: "/images/cases/covenant-desk/documents.webp", alt: "Documents: every file checked and attached to the application" },
+  { src: "/images/cases/covenant-desk/financials.webp", alt: "Financials: the borrower's debt schedule and debt service" },
 ];
 
 /** Presentation metadata only. Full project copy remains in the English dictionary. */
 export const PRODUCTION_CASES = [
-  { number: "01", slug: "agroplatforma", company: "AgroPlatforma", industry: "Agriculture", services: ["AI/ML engineering", "Digital product engineering", "Enterprise platforms"], image: "/images/cases/covers/agroplatforma.webp", imageAlt: "Drawing: a field photo, the AI app and a quote", video: "/deview-agroplatforma-demo.mp4", logo: AGRO_ARENA_LOGO, gallery: AGRO_GALLERY },
-  { number: "02", slug: "covenant-desk", company: "Covenant Desk", industry: "Finance", services: ["Digital product engineering", "AI/ML engineering"], image: "/images/cases/covers/covenant-desk.webp", imageAlt: "Drawing: borrower operations feeding one governed portal", video: "/deview-unified-portal-demo.mp4", logo: COVENANT_LOGO, gallery: PORTAL_GALLERY },
-  { number: "03", slug: "senior-care-documentation", company: "Swiss senior-care provider", industry: "Senior care", services: ["AI/ML engineering"], image: "/images/cases/covers/senior-care-documentation.webp", imageAlt: "Drawing: bilingual care notes and a compliance checklist", video: undefined, logo: undefined, gallery: undefined },
-  { number: "04", slug: "storepilot", company: "EVDEV · StorePilot", industry: "E-commerce", services: ["AI/ML engineering", "Data engineering", "Digital product engineering"], image: "/images/cases/covers/storepilot.webp", imageAlt: "Drawing: an A/B test where variant B wins", video: undefined, logo: STOREPILOT_LOGO, gallery: undefined },
+  { number: "01", slug: "agroplatforma", company: "AgroPlatforma", industry: "Agriculture", services: ["AI/ML engineering", "Digital product engineering", "Enterprise platforms"], image: "/images/cases/agroplatforma-1.jpg", imageAlt: "One mobile app with three AI agents", video: "/deview-agroplatforma-demo.mp4", logo: AGRO_ARENA_LOGO, gallery: AGRO_GALLERY },
+  { number: "02", slug: "covenant-desk", company: "Covenant Desk", industry: "Finance", services: ["Digital product engineering", "AI/ML engineering"], image: "/images/cases/covenant-desk/studio.webp", imageAlt: "Covenant Desk management portal on a desktop display", video: undefined, logo: COVENANT_LOGO, gallery: PORTAL_GALLERY },
+  { number: "03", slug: "senior-care-documentation", company: "Swiss senior-care provider", industry: "Senior care", services: ["AI/ML engineering"], image: "/images/site/case-senior-care.webp", imageAlt: "A caregiver talking with a resident", video: undefined, logo: undefined, gallery: undefined },
+  { number: "04", slug: "storepilot", company: "EVDEV · StorePilot", industry: "E-commerce", services: ["AI/ML engineering", "Data engineering", "Digital product engineering"], image: "/images/site/case-storepilot-test.webp", imageAlt: "An A/B test result in StorePilot, shown with demo data", video: undefined, logo: STOREPILOT_LOGO, gallery: undefined },
   { number: "05", slug: "jetfans", company: "Jetfans", industry: "Ventilation & HVAC", services: ["AI/ML engineering", "Digital product engineering", "Enterprise platforms"], image: "/images/cases/video-posters/jetfans-ocr-crm.jpg", imageAlt: "Jetfans and Deview inside an underground car park", video: "/video/cases/jetfans-ocr-crm.mp4", logo: JETFANS_LOGO, gallery: undefined },
-  { number: "06", slug: "nextair", company: "Nextair", industry: "Ventilation & HVAC", services: ["Digital product engineering"], image: "/images/cases/covers/nextair.webp", imageAlt: "Drawing: an apartment building with one ventilation shaft", video: undefined, logo: NEXTAIR_LOGO, gallery: undefined },
-  { number: "07", slug: "fizkultura", company: "Fizkultura", industry: "Fitness", services: ["Data engineering", "AI/ML engineering"], image: "/images/cases/covers/fizkultura.webp", imageAlt: "Drawing: four data sources feeding one weekly report", video: undefined, logo: FIZKULTURA_LOGO, gallery: undefined },
+  { number: "06", slug: "nextair", company: "Nextair", industry: "Ventilation & HVAC", services: ["Digital product engineering"], image: "/images/site/case-nextair-blocks.webp", imageAlt: "Nextair ventilation blocks on a delivery truck", video: undefined, logo: NEXTAIR_LOGO, gallery: undefined },
+  { number: "07", slug: "fizkultura", company: "Fizkultura", industry: "Fitness", services: ["Data engineering", "AI/ML engineering"], image: "/images/site/case-fizkultura-rack.webp", imageAlt: "Dumbbells on a gym rack", video: undefined, logo: FIZKULTURA_LOGO, gallery: undefined },
   { number: "08", slug: "enerquest", company: "EnerQuest Energy", industry: "Oil & gas", services: ["AI/ML engineering", "Data engineering", "Enterprise platforms"], image: "/images/cases/video-posters/enerquest-dof.jpg", imageAlt: "EnerQuest oil field at sunrise", video: "/video/cases/enerquest-dof.mp4", logo: ENERQUEST_LOGO, gallery: undefined },
 ] as const;
 
 /** Loan management systems built for five Hong Kong lenders, the tenants of the Covenant Desk portal. */
 export const LENDING_PROJECTS = [
-  { slug: "grand-finance", name: "Grand Finance", nameZh: "高昇財務", image: "/images/cases/covers/lms-grand-finance.webp", imageAlt: "Drawing: a loan application, checked and approved", logo: GRAND_FINANCE_LOGO },
-  { slug: "kk-credit", name: "KK Credit", nameZh: "KK信貸", image: "/images/cases/covers/lms-kk-credit.webp", imageAlt: "Drawing: a repayment schedule with the next due date" },
-  { slug: "wah-wei-credit", name: "Wah Wei Credit", nameZh: "華威信貸", image: "/images/cases/covers/lms-wah-wei-credit.webp", imageAlt: "Drawing: a borrower profile with a risk score" },
-  { slug: "every-success-credit", name: "Every Success Credit", nameZh: "萬成信貸", image: "/images/cases/covers/lms-every-success-credit.webp", imageAlt: "Drawing: a loan portfolio report" },
-  { slug: "rich-eagle-capital", name: "Rich Eagle Capital", nameZh: "", image: "/images/cases/covers/lms-rich-eagle-capital.webp", imageAlt: "Drawing: a loan ledger with one account highlighted" },
+  { slug: "grand-finance", name: "Grand Finance", nameZh: "高昇財務", image: "/images/site/case-grand-finance.webp", imageAlt: "Hong Kong", logo: GRAND_FINANCE_LOGO },
+  { slug: "kk-credit", name: "KK Credit", nameZh: "KK信貸", image: "/images/site/case-kk-credit.webp", imageAlt: "Hong Kong", logo: KK_CREDIT_LOGO },
+  { slug: "wah-wei-credit", name: "Wah Wei Credit", nameZh: "華威信貸", image: "/images/site/case-wah-wei-credit.webp", imageAlt: "Hong Kong", logo: WAH_WEI_LOGO },
+  { slug: "every-success-credit", name: "Every Success Credit", nameZh: "萬成信貸", image: "/images/site/case-every-success-credit.webp", imageAlt: "Hong Kong", logo: EVERY_SUCCESS_LOGO },
+  { slug: "rich-eagle-capital", name: "Rich Eagle Capital", nameZh: "", image: "/images/site/case-rich-eagle-capital.webp", imageAlt: "Hong Kong" },
 ] as const;
 
 export type CaseLibraryEntry = {

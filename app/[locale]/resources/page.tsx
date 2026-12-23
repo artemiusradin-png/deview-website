@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SubpageNav } from "@/components/SubpageNav";
 import { withSocialMetadata } from "@/lib/seo";
@@ -74,7 +74,7 @@ export default async function ResourcesHubPage({
       <main
         style={{
           minHeight: "100vh",
-          background: "var(--ds-canvas, #fbf7ee)",
+          background: "var(--ds-canvas, #fafaf8)",
           color: "var(--ds-ink, #12100e)",
           padding: "calc(5.5rem + env(safe-area-inset-top)) 0 max(4rem,env(safe-area-inset-bottom))",
         }}
@@ -101,7 +101,7 @@ export default async function ResourcesHubPage({
           </nav>
 
           {/* Header */}
-          <header style={{ paddingBottom: "48px", borderBottom: "1px solid var(--ds-line, #ded5c5)" }}>
+          <header style={{ paddingBottom: "48px", borderBottom: "1px solid var(--ds-line, #dcd8cf)" }}>
             <div
               style={{
                 display: "inline-flex",
@@ -118,7 +118,7 @@ export default async function ResourcesHubPage({
                 style={{
                   width: "8px",
                   height: "8px",
-                  background: "var(--ds-accent, #ff3b00)",
+                  background: "var(--ds-accent, #ffc933)",
                   display: "inline-block",
                 }}
               />
@@ -151,13 +151,13 @@ export default async function ResourcesHubPage({
           </header>
 
           {/* Oil & Gas Technical Workbooks */}
-          <section style={{ padding: "56px 0", borderBottom: "1px solid var(--ds-line, #ded5c5)" }}>
+          <section style={{ padding: "56px 0", borderBottom: "1px solid var(--ds-line, #dcd8cf)" }}>
             <div
               style={{
                 fontSize: "11px",
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "var(--ds-accent, #ff3b00)",
+                color: "#806000",
                 fontWeight: 700,
                 marginBottom: "10px",
               }}
@@ -188,7 +188,7 @@ export default async function ResourcesHubPage({
                   style={{
                     padding: "28px",
                     background: "#fff",
-                    border: "1px solid var(--ds-line, #ded5c5)",
+                    border: "1px solid var(--ds-line, #dcd8cf)",
                     display: "flex",
                     flexDirection: "column",
                   }}
@@ -207,7 +207,7 @@ export default async function ResourcesHubPage({
                         fontWeight: 700,
                         letterSpacing: "0.12em",
                         textTransform: "uppercase",
-                        color: "var(--ds-accent, #ff3b00)",
+                        color: "#806000",
                         padding: "3px 8px",
                         background: "rgba(255, 59, 0, 0.08)",
                       }}
@@ -253,7 +253,7 @@ export default async function ResourcesHubPage({
                       fontWeight: 600,
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
-                      color: "var(--ds-accent, #ff3b00)",
+                      color: "#806000",
                       textDecoration: "none",
                     }}
                   >
@@ -271,7 +271,7 @@ export default async function ResourcesHubPage({
                 fontSize: "11px",
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "var(--ds-accent, #ff3b00)",
+                color: "#806000",
                 fontWeight: 700,
                 marginBottom: "10px",
               }}
@@ -302,7 +302,7 @@ export default async function ResourcesHubPage({
                   style={{
                     padding: "28px",
                     background: "#fff",
-                    border: "1px solid var(--ds-line, #ded5c5)",
+                    border: "1px solid var(--ds-line, #dcd8cf)",
                     display: "flex",
                     flexDirection: "column",
                   }}
@@ -365,7 +365,7 @@ export default async function ResourcesHubPage({
                       fontWeight: 600,
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
-                      color: "var(--ds-accent, #ff3b00)",
+                      color: "#806000",
                       textDecoration: "none",
                     }}
                   >

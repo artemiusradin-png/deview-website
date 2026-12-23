@@ -6,7 +6,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { SubpageNav } from "@/components/SubpageNav";
 
 export function StackContent() {
-  const { dict } = useLocaleContext();
+  const { dict, tx } = useLocaleContext();
   const s = dict.stackPage;
 
   return (
@@ -17,9 +17,9 @@ export function StackContent() {
         label={s.sectionLabel}
         title={
           <>
-            The right tools.
+            {tx("The right tools.")}
             <br />
-            Working together.
+            {tx("Working together.")}
           </>
         }
       >

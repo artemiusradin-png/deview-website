@@ -48,7 +48,7 @@ function FaqItem({
 
 export default function FaqPage() {
   const [openKey, setOpenKey] = useState<string | null>("0-0");
-  const { dict } = useLocaleContext();
+  const { dict, tx } = useLocaleContext();
 
   const toggle = (key: string) =>
     setOpenKey((prev) => (prev === key ? null : key));
@@ -63,9 +63,9 @@ export default function FaqPage() {
             label={dict.faqPage.sectionLabel}
             title={
               <>
-                Good questions.
+                {tx("Good questions.")}
                 <br />
-                Straight answers.
+                {tx("Straight answers.")}
               </>
             }
           >

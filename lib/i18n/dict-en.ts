@@ -14,12 +14,11 @@ type CaseStudy = {
   outcomesNote?: string;
   quote?: string;
   quoteRole?: string;
-  reviewLink?: { href: string; label: string };
 };
 
 export const en = {
   site: {
-    title: "Deview | Software Development Company in Hong Kong: Custom Software, AI & Cloud",
+    title: "Deview | Custom Software Development Company: AI, Data & Cloud",
     description:
       "Custom software development for financial and industrial companies: digital product engineering, AI/ML engineering, data engineering, cloud and DevOps, and enterprise platforms, from a team with 15+ years of enterprise delivery.",
   },
@@ -1174,8 +1173,8 @@ export const en = {
       ],
     },
     h1: "We build AI that does the work: not AI that answers questions about it.",
-    introHK: "Deview is an AI consulting and engineering firm headquartered in Hong Kong, with sales offices in Vancouver, Edinburgh, and Stuttgart. We work with operations and finance teams at mid-market and enterprise companies to build AI systems that reduce manual work, cut operating costs, and automate repetitive workflows.",
-    introNonHK: "Deview is an AI consulting and engineering firm with teams in Hong Kong, Vancouver, Edinburgh, and Stuttgart. We work with operations and finance teams at mid-market and enterprise companies to build AI systems that reduce manual work, cut operating costs, and automate repetitive workflows.",
+    introHK: "Deview is an AI consulting and engineering firm with offices in Stuttgart, Vancouver, Edinburgh, and Hong Kong. We work with operations and finance teams at mid-market and enterprise companies to build AI systems that reduce manual work, cut operating costs, and automate repetitive workflows.",
+    introNonHK: "Deview is an AI consulting and engineering firm with offices in Stuttgart, Vancouver, Edinburgh, and Hong Kong. We work with operations and finance teams at mid-market and enterprise companies to build AI systems that reduce manual work, cut operating costs, and automate repetitive workflows.",
     introP2: "We focus on practical outcomes: specific processes that are currently costing time or money, automated and connected to the systems already in use. Not demos. Not roadmaps. Working systems, deployed in weeks.",
     whatWeAreNotLabel: "What we are not",
     whatWeAreNotItems: [
@@ -1216,11 +1215,11 @@ export const en = {
       { area: "Compliance Architecture", detail: "GDPR, PDPO, MAS TRM, HKMA: audit trails, data residency" },
       { area: "Deployment", detail: "Cloud (AWS, GCP, Azure), on-premises, hybrid for regulated environments" },
     ],
-    locationLabelHK: "Headquarters",
-    locationLabelNonHK: "Based in",
-    locationValueHK: "Hong Kong",
-    locationValueNonHK: "Hong Kong · Vancouver · Edinburgh · Stuttgart",
-    locationSubHK: "Sales offices: Vancouver · Edinburgh · Stuttgart",
+    locationLabelHK: "Offices",
+    locationLabelNonHK: "Offices",
+    locationValueHK: "Stuttgart · Vancouver · Edinburgh · Hong Kong",
+    locationValueNonHK: "Stuttgart · Vancouver · Edinburgh · Hong Kong",
+    locationSubHK: "Serving clients across Asia-Pacific, North America, and Europe",
     locationSubNonHK: "Serving clients across Asia-Pacific, North America, and Europe",
     clientsLabel: "Clients",
     clientsValue: "Mid-market to enterprise",
@@ -1376,10 +1375,9 @@ export const en = {
           { metric: "17%", label: "more precise issue detection, with fewer false alarms" },
           { metric: "26%", label: "improvement in StorePilot's merchant acquisition funnel" },
         ],
-        outcomesNote: "Results from the verified Clutch review by StorePilotAI's CTO. The acquisition improvement relates to merchants discovering, installing, and starting to use StorePilot.",
+        outcomesNote: "Results reported by StorePilotAI's CTO. The acquisition improvement relates to merchants discovering, installing, and starting to use StorePilot.",
         quote: "What stood out most about working with Deview was their ability to connect data and AI with real business outcomes. Rather than focusing on models for their own sake, they consistently asked the right question: how will this improvement translate into revenue and value for merchants?",
-        quoteRole: "Mike Gavura, CTO, StorePilotAI · Verified Clutch review",
-        reviewLink: { href: "https://clutch.co/profile/deview#reviews", label: "Read the full review on Clutch →" },
+        quoteRole: "Mike Gavura, CTO, StorePilotAI",
       },
       {
         number: "05",

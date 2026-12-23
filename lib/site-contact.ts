@@ -1,5 +1,5 @@
 /** Primary inbox for inquiries (mailto links + form delivery). */
-export const SITE_INQUIRY_EMAIL = "info@deviewai.com";
+export const SITE_INQUIRY_EMAIL = "info@deview.world";
 
 /** The registered company that operates Deview (Hong Kong Companies Registry). */
 export const LEGAL_ENTITY = {
@@ -10,6 +10,14 @@ export const LEGAL_ENTITY = {
   addressRegion: "Hong Kong",
   addressCountry: "HK",
 } as const;
+
+/** Where the team works, in the order they are listed. None is presented as the main office. */
+export const OFFICES = [
+  { name: "Stuttgart", region: "Europe" },
+  { name: "Vancouver", region: "North America" },
+  { name: "Edinburgh", region: "Europe" },
+  { name: "Hong Kong", region: "Asia-Pacific" },
+] as const;
 
 /** Booking page URL (e.g. cal.com/deview). Set to empty string to hide the calendar CTA. */
 export const SITE_BOOKING_URL = "https://calendly.com/artemius-radin/new-meeting";

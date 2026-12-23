@@ -95,7 +95,7 @@ export function InsightsContent() {
       {/* Energy & Industrial Architecture Technical Papers */}
       <div className="mt-20">
         <div className="mb-8 border-b border-[var(--white-20)] pb-4">
-          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-[var(--accent,#ff3b00)]">
+          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-[#806000]">
             Technical Authority Papers
           </p>
           <h2 className="mt-2 text-[clamp(1.4rem,3vw,2rem)] font-medium text-[var(--white-100)]">
@@ -112,7 +112,7 @@ export function InsightsContent() {
               }`}
             >
               <div className="flex flex-wrap items-center gap-3 mb-3">
-                <span className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-[var(--accent,#ff3b00)]">
+                <span className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-[#806000]">
                   {paper.category}
                 </span>
                 <span className="text-[0.55rem] text-[var(--white-30)]">&middot;</span>
@@ -124,7 +124,7 @@ export function InsightsContent() {
                   {paper.publishedAt}
                 </span>
               </div>
-              <h3 className="mb-2 text-[clamp(1.1rem,2.5vw,1.4rem)] font-medium leading-snug text-[var(--white-100)] transition-colors group-hover:text-[var(--accent,#ff3b00)]">
+              <h3 className="mb-2 text-[clamp(1.1rem,2.5vw,1.4rem)] font-medium leading-snug text-[var(--white-100)] transition-colors group-hover:text-[var(--accent,#ffc933)]">
                 {paper.title}
               </h3>
               <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-muted)]">

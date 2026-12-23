@@ -104,7 +104,7 @@ export const LMS_CHECKLIST_DETAILS: LeadMagnetDetails = {
     },
     {
       q: "Who wrote this checklist?",
-      a: "Deview, a custom software development company in Hong Kong. It comes from the lending systems we built for five Hong Kong lenders, including the platform behind Covenant Desk.",
+      a: "Deview, a custom software development company. It comes from the lending systems we built for five Hong Kong lenders, including the platform behind Covenant Desk.",
     },
   ],
   related: [
