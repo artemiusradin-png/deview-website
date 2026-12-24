@@ -58,16 +58,16 @@ export function GrowingFilm({ src, poster, children }: { src: string; poster: st
   );
 }
 
-/** Marks a project as active while it fills the screen: its picture opens and the title turns white. */
-export function ProjectStage({ children }: { children: ReactNode }) {
+/** Marks a project as active while it fills the screen: its picture opens and the title turns white. `eager` opens it as soon as it is in view. */
+export function ProjectStage({ children, eager = false }: { children: ReactNode; eager?: boolean }) {
   const ref = useRef<HTMLLIElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => el.toggleAttribute("data-active", entry.isIntersecting), { rootMargin: "-46% 0px -46% 0px" });
+    const observer = new IntersectionObserver(([entry]) => el.toggleAttribute("data-active", entry.isIntersecting), { rootMargin: eager ? "0px" : "-46% 0px -46% 0px" });
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [eager]);
   return <li ref={ref} className={styles.project}>{children}</li>;
 }
 

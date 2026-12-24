@@ -8,8 +8,11 @@ import { MARKETING_MENU, MARKETING_PATH } from "@/lib/marketing";
 import { SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
 import styles from "./marketing.module.css";
 
-/** Deview Marketing's own bar and full-screen menu. The main site header is not shown on these pages. */
-export function MarketingHeader() {
+/**
+ * Deview Marketing's own bar and full-screen menu. The main site header is not shown on these pages.
+ * A page for one audience passes its own `home` and `menu`; it then leaves out the links to the software side.
+ */
+export function MarketingHeader({ home, menu: items = MARKETING_MENU }: { home?: string; menu?: { href: string; label: string }[] }) {
   const { locale, localePath, tx } = useLocaleContext();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -45,17 +48,17 @@ export function MarketingHeader() {
   return (
     <>
       <a href="#page-content" className={styles.skip}>{tx("Skip to content")}</a>
-      <p className={styles.topBar}>{tx("A branch of Deview")} — <Link href={localePath("")}>{tx("visit Deview software")}</Link></p>
+      {home ? null : <p className={styles.topBar}>{tx("A branch of Deview")} — <Link href={localePath("")}>{tx("visit Deview software")}</Link></p>}
       <header className={styles.header} data-open={open}>
-        <Link href={localePath(MARKETING_PATH)} className={styles.logo} onClick={() => setOpen(false)}>Deview <em>Marketing</em></Link>
+        <Link href={home ?? localePath(MARKETING_PATH)} className={styles.logo} onClick={() => setOpen(false)}>Deview <em>Marketing</em></Link>
         <button ref={button} type="button" className={styles.burger} aria-expanded={open} aria-controls="marketing-menu" aria-label={tx(open ? "Close menu" : "Open menu")} onClick={() => setOpen(!open)}>
           <span /><span /><span />
         </button>
       </header>
       <div ref={menu} id="marketing-menu" className={styles.menu} hidden={!open}>
         <nav aria-label={tx("Main navigation")}>
-          {MARKETING_MENU.map((item) => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{tx(item.label)}</a>)}
-          <Link href={localePath("")}>{tx("Deview software")}</Link>
+          {items.map((item) => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{tx(item.label)}</a>)}
+          {home ? null : <Link href={localePath("")}>{tx("Deview software")}</Link>}
         </nav>
         <div className={styles.menuFoot}>
           <a href={`mailto:${SITE_INQUIRY_EMAIL}`}>{SITE_INQUIRY_EMAIL}</a>
@@ -67,7 +70,7 @@ export function MarketingHeader() {
                 href={`/${l}${MARKETING_PATH}`}
                 hrefLang={LOCALE_INFO[l].tag}
                 lang={LOCALE_INFO[l].tag}
-                aria-current={l === locale ? "true" : undefined}
+                aria-current={!home && l === locale ? "true" : undefined}
                 onClick={() => {
                   document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
                 }}

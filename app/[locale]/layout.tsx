@@ -1,7 +1,5 @@
 import { withSocialMetadata } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
-import { Newsreader } from "next/font/google";
-import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { SiteFrame } from "@/components/SiteFrame";
 import { AttributionCapture } from "@/components/analytics/AttributionCapture";
@@ -13,44 +11,7 @@ import { LOCALES, LOCALE_INFO, isLocale } from "@/lib/i18n/routing";
 import "../globals.css";
 import "../editorial.css";
 import { FaviconTheme } from "../favicon-theme";
-
-const archivo = localFont({
-  src: [
-    { path: "../fonts/archivo-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/archivo-500.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-/** Headline face for the whole site. */
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: "300",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-/** Kept for the client portal and guide pages that still name them. */
-const clashDisplay = localFont({
-  src: [
-    { path: "../fonts/clash-display-600.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/clash-display-700.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-clash-display",
-  display: "swap",
-});
-
-/** Display face for the landing page's large headlines (Satoshi, ITF Free Font License via Fontshare). */
-const satoshi = localFont({
-  src: [
-    { path: "../fonts/satoshi-500.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/satoshi-700.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-satoshi",
-  display: "swap",
-});
+import { archivo, clashDisplay, newsreader, satoshi } from "../site-fonts";
 
 export const metadata: Metadata = withSocialMetadata({
   metadataBase: new URL("https://deviewai.com"),

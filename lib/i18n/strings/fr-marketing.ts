@@ -1,0 +1,31 @@
+import type { Strings } from "../translate";
+
+/** French for the shared parts used on the French Deview Marketing pages: menu, form and cookie box. */
+export const frMarketing: Strings = {
+  "Skip to content": "Aller au contenu",
+  "Open menu": "Ouvrir le menu",
+  "Close menu": "Fermer le menu",
+  "Main navigation": "Navigation principale",
+  "Film cameras, a microphone and a typewriter in low light": "Caméras, micro et machine à écrire dans la pénombre",
+  "See the whole website": "Voir le site en entier",
+  "See it all": "Voir en entier",
+  "Play": "Lecture",
+  "Pause": "Pause",
+  "Close": "Fermer",
+  "Full name": "Votre nom",
+  "Work email": "Votre e-mail",
+  "Company (optional)": "Votre domaine (facultatif)",
+  "What do you need?": "Votre message et l'adresse de votre site actuel",
+  "Leave this empty": "Laissez ce champ vide",
+  "Send": "Envoyer",
+  "Sending…": "Envoi en cours…",
+  "Thanks. We reply within 1–2 business days.": "Merci. Nous vous répondons sous 1 à 2 jours ouvrés.",
+  "We couldn’t send this just now. Your details are still here, so you can try again.": "L'envoi n'a pas fonctionné. Votre message est toujours là, vous pouvez réessayer.",
+  "Send it from your email app": "L'envoyer depuis votre messagerie",
+  "Privacy, by design": "Votre vie privée d'abord",
+  "A small cookie. No trail.": "Un petit cookie. Aucune trace.",
+  "We use cookies to understand how our site is read and to improve it. We never run ads or track you across the web.": "Nous utilisons des cookies pour comprendre comment notre site est lu et pour l'améliorer. Pas de publicité, pas de suivi sur d'autres sites.",
+  "Privacy Policy": "Politique de confidentialité",
+  "Essential only": "Essentiels seulement",
+  "Accept": "Accepter",
+};

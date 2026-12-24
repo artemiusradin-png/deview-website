@@ -5,14 +5,16 @@ import { useLocaleContext } from "@/lib/i18n/locale-context";
 import { SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
 import styles from "./marketing.module.css";
 
-export function MarketingContact() {
+type Props = { title?: string; intro?: string; topic?: string };
+
+export function MarketingContact({ title = "What should people know about you?", intro = "Tell us in a few lines. We reply within 1–2 business days.", topic = "Deview Marketing" }: Props) {
   const { tx } = useLocaleContext();
-  const { status, emailDraft, submit } = useInquiry("Deview Marketing");
+  const { status, emailDraft, submit } = useInquiry(topic);
   return (
     <section id="contact" className={styles.contact} aria-labelledby="contact-title">
       <div>
-        <h2 id="contact-title" className={styles.heading}>{tx("What should people know about you?")}</h2>
-        <p>{tx("Tell us in a few lines. We reply within 1–2 business days.")}</p>
+        <h2 id="contact-title" className={styles.heading}>{tx(title)}</h2>
+        <p>{tx(intro)}</p>
         <a href={`mailto:${SITE_INQUIRY_EMAIL}`}>{SITE_INQUIRY_EMAIL}</a>
       </div>
       <form onSubmit={submit} aria-busy={status === "sending"}>
