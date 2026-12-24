@@ -21,6 +21,8 @@ function detectCountry(request: NextRequest): string | null {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // French pages stand alone: they are not a translation of the whole site.
+  if (pathname.startsWith("/fr/")) return NextResponse.next();
   const { locale, path } = splitLocale(pathname);
   const crawler = CRAWLER.test(request.headers.get("user-agent") ?? "");
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;

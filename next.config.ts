@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       // ROI calculator removed; old links and search results redirect to contact.
       { source: "/roi-calculator", destination: "/en/contact", permanent: true },
       { source: "/en/roi-calculator", destination: "/en/contact", permanent: true },
+      // The only French page so far.
+      { source: "/fr", destination: "/fr/vignerons", permanent: false },
       // Deview Web became Deview Marketing.
       { source: "/services/web", destination: "/en/marketing", permanent: true },
       { source: "/:locale(en|de|zh-hk)/services/web", destination: "/:locale/marketing", permanent: true },

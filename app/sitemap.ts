@@ -44,9 +44,10 @@ const publicEnglishPaths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const existingPages = publicEnglishPaths.map((path) => ({
-    url: `${SITE_URL}/en${path}`,
-  }));
+  const existingPages = [
+    ...publicEnglishPaths.map((path) => ({ url: `${SITE_URL}/en${path}` })),
+    { url: `${SITE_URL}/fr/vignerons` },
+  ];
   const marketPages = [
     {
       url: `${SITE_URL}/en/markets`,

@@ -65,6 +65,23 @@
 .project[data-active] h3 { color: #fff; }
 
 .tall { display: none; }
+.projectsTitle { padding: 0 var(--gut); }
+
+/* A real website browsing itself inside the frame */
+.tour { background: #111; }
+.tour > img, .project[data-active] .tour > img { transform: none; transition: none; }
+.tour > iframe { position: absolute; top: 0; left: 0; max-width: none; border: 0; background: #fff; transform-origin: 0 0; opacity: 0; transition: opacity 500ms; pointer-events: none; }
+.tour > iframe[data-ready="true"] { opacity: 1; }
+.tourPicture { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.tourButtons { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+.tourButtons button, .tourBar button { display: grid; place-items: center; min-height: 44px; padding: 0 20px; border: 1px solid #fff; background: #fff; color: #000; font: 600 16px var(--sans); cursor: pointer; transition: background 250ms, color 250ms; }
+.tourButtons button:hover, .tourBar button:hover { background: #000; color: #fff; }
+.tourButtons .tourPause { width: 44px; padding: 0; }
+.tourButtons svg { fill: currentColor; }
+.tourDialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; }
+.tourDialog[open] { display: flex; flex-direction: column; }
+.tourBar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 20px; padding: 10px max(22px, env(safe-area-inset-right)) 10px 22px; font-size: 20px; }
+.tourDialog iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
 .marquee { overflow: hidden; padding: 150px 0 110px; }
 .marquee > div { display: flex; width: max-content; animation: slide 48s linear infinite; }
@@ -104,6 +121,8 @@
 .button { justify-self: start; padding: 15px 36px; border: 1px solid #fff; background: #fff; color: #000; font: 600 17px var(--sans); cursor: pointer; transition: background 250ms, color 250ms; }
 .button:hover { background: #000; color: #fff; }
 .button:disabled { opacity: 0.6; }
+.heroLinks .button { color: #000; text-decoration: none; }
+.heroLinks .button:hover { color: #fff; }
 .footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 60px var(--gut) 56px; border-top: 1px solid rgb(255 255 255 / 0.13); font-size: 15px; }
 .footer > div { display: grid; gap: 10px; color: #b5b5b5; }
 .footer > div:last-child { justify-items: end; text-align: right; }
@@ -182,6 +201,7 @@
   .projectImage img { transform: none; }
   .wide { display: none; }
   .tall { display: block; }
+  .tourButtons { right: 12px; bottom: 12px; }
   .project h3 { max-width: none; padding-right: 80px; background: none; color: #fff; font-size: 34px; line-height: 1.15; }
   .project p { max-width: none; margin-top: 8px; color: #cfcfcf; }
   .number { top: auto; bottom: auto; left: auto; right: 0; margin-top: -8px; font-size: 64px; opacity: 0.4; transform: none; }
