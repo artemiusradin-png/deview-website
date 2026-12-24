@@ -1,3 +1,4 @@
+import { PROJECT_CONTROLS_DEPTH } from "./depth";
 import type { SolutionPage } from "./types";
 
 export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
@@ -5,13 +6,13 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
     slug: "oil-and-gas-project-controls-software",
     vertical: "oil-gas",
     serviceId: "enterprise-platforms",
-    seoTitle: "Oil and Gas Project Controls and Planning Software | Deview",
+    seoTitle: "Oil & Gas Project Controls Software: Offshore, Onshore | Deview",
     seoDescription:
-      "Custom oil and gas project controls software: WBS and cost control, schedule integration, progress measurement, change management, risk and contractor reporting.",
+      "Oil and gas project controls software for offshore, onshore and downstream projects: cost, schedule, earned value, change and risk, with formulas and a comparison.",
     kicker: "Enterprise platforms · Oil and gas",
-    h1: "Oil and gas project planning and controls software",
+    h1: "Oil and gas project controls software",
     intro:
-      "We build custom oil and gas project planning and controls software for operators, joint ventures and engineering companies: work breakdown and cost control, schedule integration, physical progress measurement, change management, risk and contractor reporting, all on one data model. It replaces manual assembly of progress reports from spreadsheets and exported schedules, and you own the code.",
+      "We build custom oil and gas project controls software for offshore and onshore operators, joint ventures and engineering companies: work breakdown and cost control, schedule integration, physical progress measurement, change management, risk and contractor reporting, all on one data model. It replaces manual assembly of progress reports from spreadsheets and exported schedules, and you own the code.",
     modules: [
       {
         title: "Project and WBS structure",
@@ -194,12 +195,18 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
         body: "More projects, risk, stage gates and portfolio reports follow, with partner reporting generated from the data.",
       },
     ],
+    depth: PROJECT_CONTROLS_DEPTH,
     proof: [
+      { label: "EnerQuest: upstream production management pilot", href: "/case-studies/enerquest" },
       { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Enterprise platforms service", href: "/services/enterprise-platforms" },
       { label: "Contractor and supplier portal", href: "/solutions/contractor-and-supplier-portal" },
     ],
     faqs: [
+      {
+        q: "Can one system cover offshore and onshore projects?",
+        a: "Yes. Cost, schedule, change and risk work the same way in both. The work breakdown and the progress rules are set per project, so an offshore platform and a group of well pads can sit in one portfolio report.",
+      },
       {
         q: "Does this replace our planning software?",
         a: "No. Planning tools remain where schedules are built. The controls platform imports baselines and updates, compares them and combines them with cost, progress and risk.",
@@ -223,11 +230,12 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
     ],
     assetId: "project-controls-requirements",
     related: [
+      { label: "GCC oil and gas project controls", href: "/solutions/gcc-oil-gas-project-controls" },
       { label: "Joint venture accounting and AFE management", href: "/solutions/joint-venture-accounting-and-afe-management" },
       { label: "Engineering data and document management", href: "/solutions/engineering-data-and-document-management" },
       { label: "Contractor and supplier portal", href: "/solutions/contractor-and-supplier-portal" },
     ],
-    updated: "2026-10-15",
+    updated: "2026-12-24",
   },
   {
     slug: "joint-venture-accounting-and-afe-management",
@@ -425,7 +433,7 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
     proof: [
       { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Enterprise platforms service", href: "/services/enterprise-platforms" },
-      { label: "Oil and gas project planning and controls software", href: "/solutions/oil-and-gas-project-controls-software" },
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
     ],
     faqs: [
       {
@@ -451,7 +459,8 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
     ],
     assetId: "project-controls-requirements",
     related: [
-      { label: "Oil and gas project planning and controls software", href: "/solutions/oil-and-gas-project-controls-software" },
+      { label: "Drilling and workover report software", href: "/solutions/drilling-and-well-operations-reporting" },
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
       { label: "Hydrocarbon production allocation software", href: "/solutions/hydrocarbon-production-allocation-software" },
       { label: "Oil and gas software development", href: "/solutions/oil-and-gas-software" },
     ],
@@ -681,7 +690,7 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
     related: [
       { label: "Exploration data management system", href: "/solutions/exploration-data-management-system" },
       { label: "Asset integrity management system", href: "/solutions/asset-integrity-management-system" },
-      { label: "Oil and gas project planning and controls software", href: "/solutions/oil-and-gas-project-controls-software" },
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
     ],
     updated: "2026-10-15",
   },
@@ -881,7 +890,7 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
     proof: [
       { label: "Covenant Desk: one portal across lending companies", href: "/case-studies/covenant-desk" },
       { label: "Custom software development", href: "/services/custom-software-development" },
-      { label: "Oil and gas project planning and controls software", href: "/solutions/oil-and-gas-project-controls-software" },
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
     ],
     faqs: [
       {
@@ -907,7 +916,7 @@ export const OIL_GAS_PROJECTS_PAGES: SolutionPage[] = [
     ],
     assetId: "project-controls-requirements",
     related: [
-      { label: "Oil and gas project planning and controls software", href: "/solutions/oil-and-gas-project-controls-software" },
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
       { label: "Engineering data and document management", href: "/solutions/engineering-data-and-document-management" },
       { label: "Oil and gas field operations app", href: "/solutions/oil-field-operations-mobile-app" },
     ],

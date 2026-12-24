@@ -63,6 +63,13 @@ export const MARKETING_STARTS = [
   { title: "Keep us visible", line: "Content, social media and email, every month.", image: "/images/marketing/microphone.webp" },
 ];
 
+export const MARKETING_FAQ = [
+  { q: "What is Deview Marketing?", a: "Deview Marketing is the marketing branch of Deview, a custom software development company. We create stories, films, content and websites, and get them found on Google and in AI answers." },
+  { q: "What does Deview Marketing do?", a: "Brand strategy and storytelling, filming and photography, content, web design, SEO and GEO, social media, paid ads and email marketing. You can take one of these or let us run them together." },
+  { q: "What is GEO?", a: "GEO stands for generative engine optimisation. It helps AI assistants such as ChatGPT, Gemini and Perplexity understand your company and mention it in their answers." },
+  { q: "Where does Deview Marketing work?", a: "Our offices are in Stuttgart, Vancouver, Edinburgh and Hong Kong. We work with clients across Europe, North America and Asia-Pacific." },
+];
+
 export const MARKETING_MENU = [
   { href: "#work", label: "Work" },
   { href: "#services", label: "Services" },

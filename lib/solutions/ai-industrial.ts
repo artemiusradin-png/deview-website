@@ -656,7 +656,7 @@ export const AI_INDUSTRIAL_PAGES: SolutionPage[] = [
     proof: [
       { label: "AI and machine learning development", href: "/services/ai-development" },
       { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
-      { label: "Drilling and well operations reporting", href: "/solutions/drilling-and-well-operations-reporting" },
+      { label: "Drilling and workover report software", href: "/solutions/drilling-and-well-operations-reporting" },
     ],
     faqs: [
       {
@@ -682,7 +682,7 @@ export const AI_INDUSTRIAL_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
-      { label: "Drilling and well operations reporting", href: "/solutions/drilling-and-well-operations-reporting" },
+      { label: "Drilling and workover report software", href: "/solutions/drilling-and-well-operations-reporting" },
       { label: "Production forecasting with machine learning", href: "/solutions/production-forecasting-machine-learning" },
       { label: "Oil and gas software development", href: "/solutions/oil-and-gas-software" },
     ],

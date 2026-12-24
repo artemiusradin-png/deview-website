@@ -1,0 +1,113 @@
+/* Flow drawings and comparison tables on the deepened solution and resource pages. */
+.flow {
+  margin: 0;
+  padding: 28px;
+  background: #f6f5f1;
+  border: 1px solid #e4e1da;
+}
+.flow ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 18px 16px;
+  background: #fff;
+  border: 1px solid #171207;
+  color: #5f5a50;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.flow li:last-child {
+  border-top: 4px solid #ffc933;
+  padding-top: 15px;
+}
+.flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -27px;
+  transform: translateY(-50%);
+  color: #171207;
+  font-size: 18px;
+  line-height: 1;
+}
+.flow strong {
+  color: #171207;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.step {
+  color: #806000;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.flow figcaption {
+  margin-top: 16px;
+  color: #5f5a50;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.tableWrap:focus-visible {
+  outline: 2px solid #171207;
+  outline-offset: 3px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid #171207;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+.table :is(th, td) {
+  padding: 14px 24px 14px 0;
+  border-bottom: 1px solid #e4e1da;
+  vertical-align: top;
+}
+.table thead th {
+  color: #806000;
+  font-size: 13px;
+  font-weight: 500;
+}
+.table tbody th {
+  color: #171207;
+  font-weight: 500;
+}
+.table td {
+  color: #5f5a50;
+}
+@media (max-width: 1000px) {
+  .flow ol {
+    grid-auto-flow: row;
+  }
+  .flow li:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: auto;
+    bottom: -26px;
+    left: 20px;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .flow {
+    padding: 16px;
+  }
+  .table:has(th:nth-child(3), td:nth-child(3)) {
+    min-width: 640px;
+  }
+}

@@ -1136,6 +1136,7 @@ export const DATA_BANKING_OG_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Hydrocarbon production allocation software", href: "/solutions/hydrocarbon-production-allocation-software" },
       { label: "Industrial IoT and SCADA integration", href: "/solutions/industrial-iot-and-scada-integration" },
       { label: "Upstream production management system", href: "/solutions/upstream-production-management-system" },
       { label: "Digital twin development", href: "/solutions/digital-twin-development" },

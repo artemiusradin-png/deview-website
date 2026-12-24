@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/i18n/server";
 import { AUTOMATION_SOLUTIONS, SERVICE_LINES } from "@/lib/workflow-offers";
 
 export const generateMetadata = pageMetadata("/services", {
-  title: "Services: Product, AI/ML, Data and Cloud Engineering | Deview",
+  title: "Deview Services: Product, AI/ML, Data & Cloud Engineering",
   description:
     "Digital product engineering, AI/ML engineering, data engineering, cloud and DevOps engineering, and enterprise platforms for financial and industrial companies.",
 });

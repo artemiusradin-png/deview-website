@@ -196,6 +196,9 @@ export const OIL_GAS_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Hydrocarbon production allocation software", href: "/solutions/hydrocarbon-production-allocation-software" },
+      { label: "Drilling and workover report software", href: "/solutions/drilling-and-well-operations-reporting" },
+      { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
       { label: "Oil and gas software development", href: "/solutions/oil-and-gas-software" },
       { label: "Data engineering and analytics", href: "/services/data-engineering" },
       { label: "AI security checklist", href: "/resources/ai-security-checklist" },

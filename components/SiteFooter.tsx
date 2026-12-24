@@ -51,6 +51,12 @@ const GROUPS: FooterGroup[][] = [
       ],
     },
     { title: "Markets", links: [{ text: "Asia-Pacific", href: "/markets" }] },
+    { title: "Deview Marketing", links: [
+        { text: "Brand storytelling", href: "/marketing/brand-storytelling" },
+        { text: "Film and content", href: "/marketing/film-and-content" },
+        { text: "SEO and GEO", href: "/marketing/seo-and-geo" },
+        { text: "Web design", href: "/marketing/web-design" },
+      ] },
   ],
   [
     {

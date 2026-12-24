@@ -616,6 +616,22 @@
 .details {
   padding-block: 64px 8px;
 }
+.answer {
+  display: block;
+  max-width: 68ch;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.depthBlock {
+  margin-top: 28px;
+}
+.source a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .page .detailList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

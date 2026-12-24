@@ -55,6 +55,15 @@ export const VIGNERONS_STEPS = [
   { title: "Vous décidez", line: "Elle vous plaît ? Nous vous donnons un prix fixe. Sinon, vous ne devez rien.", image: "/images/marketing/cinema.webp" },
 ];
 
+export const VIGNERONS_FAQ = [
+  { q: "La maquette est-elle vraiment gratuite ?", a: "Oui. Nous dessinons votre nouvelle page d'accueil et nous vous l'envoyons par e-mail. Si elle ne vous plaît pas, vous ne devez rien." },
+  { q: "Que doit contenir le site internet d'un vigneron ?", a: "L'essentiel : qui vous êtes, vos vins, où les acheter, comment vous rendre visite et comment vous contacter. Le visiteur doit trouver vos horaires et votre adresse en quelques secondes, surtout sur son téléphone." },
+  { q: "Pouvons-nous vendre notre vin en ligne ?", a: "Oui. Nous ajoutons une boutique à votre site, ou nous relions le site à la boutique que vous avez déjà." },
+  { q: "Allons-nous perdre notre place sur Google avec un nouveau site ?", a: "C'est un vrai risque quand les anciennes adresses disparaissent. Nous relevons les pages visitées et nous les redirigeons vers les nouvelles le jour de la mise en ligne." },
+  { q: "À qui appartient le site ?", a: "À vous : les textes, les images, le design et le code." },
+  { q: "Où travaillez-vous ?", a: "Notre bureau européen le plus proche est à Stuttgart. Nous travaillons à distance et nous venons au domaine pour filmer et photographier." },
+];
+
 export const VIGNERONS_MENU = [
   { href: "#exemples", label: "Nos maquettes" },
   { href: "#services", label: "Services" },
