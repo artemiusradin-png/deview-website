@@ -19,7 +19,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
   const translated = isTranslated(path);
   useReveal(pathname);
   // Deview Marketing brings its own header, footer and look.
-  if (path === "marketing") return <>{children}</>;
+  if (path === "marketing" || path.startsWith("marketing/")) return <>{children}</>;
   return (
     <div className={MODULE_PAGES.test(path) ? "site-modules" : "site-interior"} data-page={path || "home"}>
       <SiteHeader />

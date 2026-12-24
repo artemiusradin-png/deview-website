@@ -1,4 +1,5 @@
 import type { ChecklistArea } from "@/lib/lead-magnet-content";
+import type { SolutionDepth } from "./depth";
 
 /**
  * Enterprise solution pages at /solutions/<slug>: each one owns a single search intent
@@ -64,6 +65,8 @@ export type SolutionPage = {
   /** Buy, extend or build: when each is the right call. */
   buildOptions: { title: string; body: string }[];
   security: { title: string; body: string }[];
+  /** Direct answer and method, on the pages closest to page one (see depth.ts). */
+  depth?: SolutionDepth;
   /** Delivery phases only: no durations, no prices. */
   phases: { title: string; body: string }[];
   /** Existing site pages that show related work, as label and path under /en. */

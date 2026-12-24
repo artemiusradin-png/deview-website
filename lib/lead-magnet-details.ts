@@ -4,6 +4,8 @@
  * site and from public rules and standards: no prices, no durations, no invented clients.
  */
 
+import type { DepthSection } from "@/lib/solutions/depth";
+
 export type DetailSection = {
   kicker: string;
   title: string;
@@ -16,6 +18,16 @@ export type LeadMagnetDetails = {
   /** Name used in the breadcrumb and structured data. */
   name: string;
   description: string;
+  /** Direct answer to the main question, shown before everything else in the open part. */
+  answer?: { question: string; answer: string };
+  flow?: { kicker: string; title: string; flow: NonNullable<DepthSection["flow"]> };
+  table?: {
+    kicker: string;
+    title: string;
+    lead: string;
+    table: NonNullable<DepthSection["table"]>;
+    source: { label: string; href: string };
+  };
   sections: DetailSection[];
   faqTitle: string;
   faqs: { q: string; a: string }[];
@@ -119,9 +131,56 @@ export const LMS_CHECKLIST_DETAILS: LeadMagnetDetails = {
 
 export const AI_SECURITY_CHECKLIST_DETAILS: LeadMagnetDetails = {
   path: "/resources/ai-security-checklist",
-  name: "AI security checklist for LLM applications",
+  name: "LLM AI security and governance checklist",
   description:
-    "A free AI security checklist for LLM apps and AI agents, based on the OWASP Top 10 for LLM Applications: prompt injection, data leaks, excessive agency and more, plus governance checks for PDPO, HKMA and GDPR.",
+    "A free LLM AI security and governance checklist: the OWASP Top 10 risks, 13 governance areas with a question for each, and PDPO, HKMA and GDPR checks.",
+  answer: {
+    question: "What should an LLM security and governance checklist cover?",
+    answer:
+      "It should cover two things. Security checks test the application: prompt injection, data leaks, unsafe output, and tools with too much access. Governance checks test the company around it: who owns each AI system, which data it may use, which rules apply and how changes are approved. An application can pass the first set and still fail the second, so run both before launch.",
+  },
+  flow: {
+    kicker: "In what order",
+    title: "How to run an LLM security review.",
+    flow: {
+      caption: "The order matters: you cannot test an AI system that nobody has listed or that has no owner.",
+      steps: [
+        ["List", "Every AI system and its owner"],
+        ["Map", "Data in, tools, output"],
+        ["Test", "The ten OWASP risks"],
+        ["Fix", "Limit access, add approvals"],
+        ["Approve", "Named person signs"],
+        ["Repeat", "After every change"],
+      ],
+    },
+  },
+  table: {
+    kicker: "Governance",
+    title: "The 13 governance areas, and one question for each.",
+    lead: "OWASP publishes a separate LLM AI Cybersecurity and Governance Checklist with 13 areas. The areas below are OWASP's. The questions are ours, as a quick first pass.",
+    table: {
+      head: ["OWASP area", "The question to answer first"],
+      rows: [
+        ["Adversarial risk", "How could attackers use AI against us, and how would we notice?"],
+        ["Threat modelling", "What is the worst this system could do if its input is hostile?"],
+        ["AI asset inventory", "Do we have one list of every AI tool in use, with an owner for each?"],
+        ["Security and privacy training", "Do staff know what they must not paste into a public AI tool?"],
+        ["Business cases", "What is this system for, and how will we know it works?"],
+        ["Governance", "Who can approve, change or switch off an AI system?"],
+        ["Legal", "Who is responsible for a wrong answer, and what do our contracts say?"],
+        ["Regulatory", "Which privacy, sector and AI rules apply in each country we serve?"],
+        ["Using or implementing LLMs", "What can the model read and do, and is each permission needed?"],
+        ["Testing, evaluation, verification and validation", "Is the test set run again after every change to the model or prompts?"],
+        ["Model cards and risk cards", "Do we have the supplier's record of the model's limits and known risks?"],
+        ["Retrieval-augmented generation", "Can a user retrieve a document they could not open themselves?"],
+        ["AI red teaming", "Has someone outside the project tried to break it?"],
+      ],
+    },
+    source: {
+      label: "OWASP: LLM Applications Cybersecurity and Governance Checklist",
+      href: "https://genai.owasp.org/resource/llm-applications-cybersecurity-and-governance-checklist-english/",
+    },
+  },
   sections: [
     {
       kicker: "Where the risks come from",
@@ -184,6 +243,10 @@ export const AI_SECURITY_CHECKLIST_DETAILS: LeadMagnetDetails = {
   ],
   faqTitle: "LLM application security: common questions",
   faqs: [
+    {
+      q: "Is this the official OWASP checklist?",
+      a: "No. This is Deview's own checklist, organised around the OWASP Top 10 for LLM Applications. OWASP publishes its own LLM AI Cybersecurity and Governance Checklist, linked on this page. Use the OWASP document for company-wide governance and ours to review one application before launch.",
+    },
     {
       q: "What is the OWASP Top 10 for LLM Applications?",
       a: "A list of the ten most important security risks in applications built on large language models, published by the OWASP GenAI Security Project. The 2025 version covers prompt injection, sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation and unbounded consumption.",

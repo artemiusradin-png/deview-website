@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { MARKET_SLUGS } from "@/lib/markets";
 import { PRODUCTION_CASES } from "@/lib/case-studies";
+import { MARKETING_PAGES, marketingPagePath } from "@/lib/marketing-pages";
 import { SERVICE_PAGES, servicePagePath } from "@/lib/service-pages";
 import { SOLUTION_PAGES, publishedHubs, solutionPath } from "@/lib/solutions";
 import { OIL_GAS_HUB_PATH, OIL_GAS_PAGES_UPDATED } from "@/lib/oil-gas/hub";
@@ -13,6 +14,10 @@ import { LOCALES, LOCALE_INFO, isTranslated } from "@/lib/i18n/routing";
 
 const SITE_URL = "https://deviewai.com";
 const SERVICE_PAGES_UPDATED = "2026-10-25";
+
+/** Pages whose copy changed in the December 2026 brand and search update. */
+const BRAND_PAGES_UPDATED = "2026-12-24";
+const BRAND_PATHS = new Set(["", "/about", "/faq", "/marketing", "/resources/ai-security-checklist"]);
 
 const publicEnglishPaths = [
   "",
@@ -45,8 +50,9 @@ const publicEnglishPaths = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const existingPages = [
-    ...publicEnglishPaths.map((path) => ({ url: `${SITE_URL}/en${path}` })),
-    { url: `${SITE_URL}/fr/vignerons` },
+    ...publicEnglishPaths.map((path) => ({ url: `${SITE_URL}/en${path}`, ...(BRAND_PATHS.has(path) ? { lastModified: BRAND_PAGES_UPDATED } : {}) })),
+    ...MARKETING_PAGES.map(({ slug }) => ({ url: `${SITE_URL}/en${marketingPagePath(slug)}`, lastModified: BRAND_PAGES_UPDATED })),
+    { url: `${SITE_URL}/fr/vignerons`, lastModified: BRAND_PAGES_UPDATED },
   ];
   const marketPages = [
     {

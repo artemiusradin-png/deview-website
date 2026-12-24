@@ -1,5 +1,6 @@
 import Link from "@/components/SiteLink";
 import type { LeadMagnetDetails as Details } from "@/lib/lead-magnet-details";
+import { DepthTable, FlowFigure } from "./solutions/DepthSections";
 import styles from "./lead-magnet.module.css";
 
 const SITE_URL = "https://deviewai.com";
@@ -36,7 +37,10 @@ export function LeadMagnetDetails({ details }: { details: Details }) {
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,
-        mainEntity: details.faqs.map((f) => ({
+        mainEntity: [
+          ...(details.answer ? [{ q: details.answer.question, a: details.answer.answer }] : []),
+          ...details.faqs,
+        ].map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -53,6 +57,44 @@ export function LeadMagnetDetails({ details }: { details: Details }) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
+      {details.answer ? (
+        <section className={`${styles.container} ${styles.details}`} aria-labelledby="answer-title">
+          <span className={styles.kicker}>In short</span>
+          <h2 id="answer-title" className={styles.sectionTitle}>
+            {details.answer.question}
+          </h2>
+          <span className={styles.answer}>{details.answer.answer}</span>
+        </section>
+      ) : null}
+      {details.flow ? (
+        <section className={`${styles.container} ${styles.details}`} aria-labelledby="flow-title">
+          <span className={styles.kicker}>{details.flow.kicker}</span>
+          <h2 id="flow-title" className={styles.sectionTitle}>
+            {details.flow.title}
+          </h2>
+          <div className={styles.depthBlock}>
+            <FlowFigure flow={details.flow.flow} />
+          </div>
+        </section>
+      ) : null}
+      {details.table ? (
+        <section className={`${styles.container} ${styles.details}`} aria-labelledby="table-title">
+          <span className={styles.kicker}>{details.table.kicker}</span>
+          <h2 id="table-title" className={styles.sectionTitle}>
+            {details.table.title}
+          </h2>
+          <span className={styles.answer}>{details.table.lead}</span>
+          <div className={styles.depthBlock}>
+            <DepthTable table={details.table.table} label={details.table.title} />
+          </div>
+          <span className={styles.source}>
+            Source of the areas:{" "}
+            <a href={details.table.source.href} target="_blank" rel="noopener">
+              {details.table.source.label}
+            </a>
+          </span>
+        </section>
+      ) : null}
       {details.sections.map((section, index) => (
         <section
           key={section.title}

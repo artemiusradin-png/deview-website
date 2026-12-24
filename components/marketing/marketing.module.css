@@ -100,6 +100,25 @@
 .group li { padding: 0 24px; }
 .group strong { display: block; font-size: 22px; font-weight: 600; }
 .group li span { display: block; margin-top: 5px; color: #b5b5b5; font-size: 17px; }
+.group h3 a { text-decoration-thickness: 1px; text-underline-offset: 7px; }
+
+/* Service pages and questions */
+.lead { grid-column: 1 / -1; max-width: 34em; margin: 14px 0 0; color: #cfcfcf; font-size: 22px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 0; padding: 0; list-style: none; }
+.facts li { padding: 30px 0 36px; border-top: 1px solid rgb(255 255 255 / 0.2); }
+.facts h3 { font-size: 26px; font-weight: 500; line-height: 1.3; }
+.facts p { margin: 8px 0 0; color: #b5b5b5; }
+.example { max-width: 40em; margin: 36px 0 0; }
+.example a, .more a { text-underline-offset: 6px; }
+.faq { border-bottom: 1px solid rgb(255 255 255 / 0.2); }
+.faq details { position: relative; z-index: 4; border-top: 1px solid rgb(255 255 255 / 0.2); }
+.faq summary { display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 26px; line-height: 1.3; }
+.faq details[open] summary::after { content: "–"; }
+.faq h3 { font-size: 24px; font-weight: 500; line-height: 1.35; }
+.faq p { max-width: 42em; margin: 0; padding: 0 0 30px; color: #cfcfcf; }
+.more { display: grid; justify-items: start; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 26px; }
 .starts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
 .starts a { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 500px; overflow: hidden; padding: 40px; text-decoration: none; }
 .starts img { z-index: -1; object-fit: cover; opacity: 0.62; transition: transform 900ms, opacity 500ms; }
@@ -163,6 +182,10 @@
   .section > .heading { margin-bottom: 36px; }
   .group { grid-template-columns: 1fr; gap: 28px; padding: 30px 0 44px; }
   .group h3, .group li { padding-inline: 0; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li { padding: 22px 0 26px; }
+  .lead { font-size: 19px; }
+  .facts h3, .faq h3, .more { font-size: 21px; }
   .starts, .contact { grid-template-columns: 1fr; }
   .starts a { min-height: 380px; padding: 28px 24px; }
   .contact { gap: 40px; padding-block: 64px 80px; }

@@ -11,6 +11,7 @@ import {
   solutionPath,
   type SolutionPage,
 } from "@/lib/solutions";
+import { DepthTable, FlowFigure } from "./DepthSections";
 import { SolutionDiagram } from "./diagrams";
 import { SolutionAssetForm } from "./SolutionAssetForm";
 import { coverPath } from "./covers";
@@ -87,7 +88,10 @@ export function SolutionPageView({ page }: { page: SolutionPage }) {
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,
-        mainEntity: page.faqs.map((f) => ({
+        mainEntity: [
+          ...(page.depth ? [{ q: page.depth.question, a: page.depth.answer }] : []),
+          ...page.faqs,
+        ].map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -149,6 +153,16 @@ export function SolutionPageView({ page }: { page: SolutionPage }) {
             </figure>
           </header>
 
+          {page.depth ? (
+            <section className={styles.section} aria-labelledby="answer-title">
+              <span className={styles.kicker}>In short</span>
+              <h2 id="answer-title" className={styles.sectionTitle}>
+                {page.depth.question}
+              </h2>
+              <span className={styles.sectionLead}>{page.depth.answer}</span>
+            </section>
+          ) : null}
+
           <section id="asset" className={styles.assetBand} aria-labelledby="asset-title">
             <div>
               <span className={styles.kicker}>{asset.kicker}</span>
@@ -187,6 +201,22 @@ export function SolutionPageView({ page }: { page: SolutionPage }) {
               ))}
             </ul>
           </section>
+
+          {page.depth?.sections.map((section, index) => (
+            <section
+              key={section.title}
+              className={styles.section}
+              aria-labelledby={`depth-${index}`}
+            >
+              <span className={styles.kicker}>{section.kicker}</span>
+              <h2 id={`depth-${index}`} className={styles.sectionTitle}>
+                {section.title}
+              </h2>
+              <span className={styles.sectionLead}>{section.lead}</span>
+              {section.flow ? <FlowFigure flow={section.flow} /> : null}
+              {section.table ? <DepthTable table={section.table} label={section.title} /> : null}
+            </section>
+          ))}
 
           <section className={styles.section} aria-labelledby="arch-title">
             <span className={styles.kicker}>Architecture</span>
@@ -338,7 +368,7 @@ export function SolutionPageView({ page }: { page: SolutionPage }) {
               page.vertical === "banking" ? (
                 <li>
                   <Link href="/en/industries/lending" style={{ color: "#ffc933", fontWeight: 500 }}>
-                    Lending &amp; Finance Silo · Covenant Desk Platform <span aria-hidden="true">↗</span>
+                    Lending systems and Covenant Desk <span aria-hidden="true">↗</span>
                   </Link>
                 </li>
               ) : null}
@@ -347,7 +377,7 @@ export function SolutionPageView({ page }: { page: SolutionPage }) {
               page.vertical === "oil-gas" ? (
                 <li>
                   <Link href="/en/industries/oil-and-gas" style={{ color: "#ffc933", fontWeight: 500 }}>
-                    Oil &amp; Gas Silo · Deview DOF Platform <span aria-hidden="true">↗</span>
+                    Oil and gas software and markets <span aria-hidden="true">↗</span>
                   </Link>
                 </li>
               ) : null}

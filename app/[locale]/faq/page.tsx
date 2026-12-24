@@ -35,13 +35,12 @@ function FaqItem({
           aria-hidden="true"
         />
       </button>
-      {isOpen && (
-        <div className="pb-5 pr-10">
-          <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-            {a}
-          </p>
-        </div>
-      )}
+      {/* Closed answers stay in the HTML, so search engines and AI assistants can read them. */}
+      <div className="pb-5 pr-10" hidden={!isOpen}>
+        <p className="text-sm leading-relaxed text-[var(--text-muted)]">
+          {a}
+        </p>
+      </div>
     </div>
   );
 }

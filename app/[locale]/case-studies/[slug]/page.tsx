@@ -85,6 +85,9 @@ export default async function CaseStudyPage({ params }: Props) {
                 {c.website.label.replace(" →", "")} <Arrow /><span className="sr-only"> ({tx("opens in a new tab")})</span>
               </a>
             ) : null}
+            {project.slug === "nextair" ? (
+              <Link href="/en/marketing/seo-and-geo" className={styles.link}>{tx("How we do SEO and GEO")} <Arrow /></Link>
+            ) : null}
           </div>
           <dl className={styles.meta}>
             <div><dt>{tx("Client")}</dt><dd>{project.company}</dd></div>

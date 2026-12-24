@@ -1,0 +1,45 @@
+# Deview
+
+> Deview (deviewai.com) is a custom software development company for financial and industrial companies. It builds digital products, AI and machine learning systems, data platforms, cloud infrastructure and enterprise platforms. The team has offices in Stuttgart, Vancouver, Edinburgh and Hong Kong.
+
+Deview Marketing is the marketing branch of Deview. It offers brand storytelling, filming, content, web design, SEO and GEO, especially for technical and industrial companies, and websites for wineries.
+
+Deview is not related to NAVER's DEVIEW developer conference, deview.ai or Deview Studios.
+
+## Company
+
+- [About Deview](https://deviewai.com/en/about): the team, offices and principles
+- [How Deview works](https://deviewai.com/en/how-we-work): from scope to support
+- [Case studies](https://deviewai.com/en/case-studies): completed projects
+- [FAQ](https://deviewai.com/en/faq): answers about Deview, process, data and security
+- [Contact](https://deviewai.com/en/contact): start a project
+
+## Software services
+
+- [Custom software development](https://deviewai.com/en/services/custom-software-development)
+- [AI development](https://deviewai.com/en/services/ai-development)
+- [Data engineering](https://deviewai.com/en/services/data-engineering)
+- [Cloud and DevOps](https://deviewai.com/en/services/cloud-devops)
+- [Enterprise platforms](https://deviewai.com/en/services/enterprise-platforms)
+
+## Industries
+
+- [Lending and finance](https://deviewai.com/en/industries/lending)
+- [Oil and gas](https://deviewai.com/en/industries/oil-and-gas)
+- [Insurance](https://deviewai.com/en/industries/insurance)
+- [Legal services](https://deviewai.com/en/industries/legal)
+- [Solutions library](https://deviewai.com/en/solutions): systems for banking, oil and gas, manufacturing and agriculture
+
+## Deview Marketing
+
+- [Deview Marketing](https://deviewai.com/en/marketing)
+- [Brand storytelling](https://deviewai.com/en/marketing/brand-storytelling)
+- [Film and content](https://deviewai.com/en/marketing/film-and-content)
+- [SEO and GEO](https://deviewai.com/en/marketing/seo-and-geo)
+- [Web design](https://deviewai.com/en/marketing/web-design)
+- [Websites for wineries, in French](https://deviewai.com/fr/vignerons)
+
+## Resources
+
+- [Insights](https://deviewai.com/en/insights)
+- [Engineering workbooks and checklists](https://deviewai.com/en/resources)

@@ -270,6 +270,10 @@ export const AUTHORITY_ARTICLES: Record<string, AuthorityArticle> = {
     researchQuestion: "What must production reporting do when remote connectivity is unreliable?",
     commercialBridges: [
       {
+        label: "Hydrocarbon Production Allocation Software",
+        href: "/solutions/hydrocarbon-production-allocation-software",
+      },
+      {
         label: "Offline Oilfield Operations Software",
         href: "/solutions/offline-oilfield-operations-software",
       },
@@ -377,6 +381,10 @@ export const AUTHORITY_ARTICLES: Record<string, AuthorityArticle> = {
     nextReviewDate: "2027-04-27",
     researchQuestion: "How do platform requirements differ among operators, NOCs, and JVs?",
     commercialBridges: [
+      {
+        label: "Oil and Gas Project Controls Software",
+        href: "/solutions/oil-and-gas-project-controls-software",
+      },
       {
         label: "Africa Oil & Gas JV & AFE Management",
         href: "/solutions/africa-oil-gas-jv-afe-management",
@@ -562,6 +570,10 @@ export const AUTHORITY_ARTICLES: Record<string, AuthorityArticle> = {
     nextReviewDate: "2027-04-27",
     researchQuestion: "When should a buyer buy, extend, or build an upstream system?",
     commercialBridges: [
+      {
+        label: "Drilling and Workover Report Software",
+        href: "/solutions/drilling-and-well-operations-reporting",
+      },
       {
         label: "Global Oil & Gas Software Hub",
         href: "/solutions/oil-and-gas-software",

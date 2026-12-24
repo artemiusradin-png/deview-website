@@ -11,9 +11,9 @@ import { LEAD_MAGNETS } from "@/lib/workflow-offers";
 const m = LEAD_MAGNETS.aiSecurityChecklist;
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "AI Security Checklist for LLM Applications (OWASP Top 10) | Deview",
+  title: "LLM AI Security and Governance Checklist (OWASP) | Deview",
   description:
-    "A free AI security checklist for LLM apps and AI agents, based on the OWASP Top 10 for LLM Applications: prompt injection, data leaks, excessive agency and more, plus governance checks for PDPO, HKMA and GDPR.",
+    AI_SECURITY_CHECKLIST_DETAILS.description,
   alternates: { canonical: `/en${m.path}` },
 });
 
@@ -26,7 +26,7 @@ export default function AiSecurityChecklistPage() {
           accessKey={m.accessKey}
           guidePath={m.guidePath}
           kicker="Free checklist · AI security"
-          title="The AI security checklist for LLM applications."
+          title="The LLM AI security and governance checklist."
           lead="Twenty-four checks for chatbots, copilots and AI agents before they meet real users and real data, organised around the OWASP Top 10 for LLM Applications."
           inside={[
             "The ten LLM risks, each with what goes wrong in plain words.",

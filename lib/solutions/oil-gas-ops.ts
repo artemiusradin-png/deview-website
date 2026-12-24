@@ -1,3 +1,4 @@
+import { ALLOCATION_DEPTH, DRILLING_DEPTH } from "./depth";
 import type { SolutionPage } from "./types";
 
 export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
@@ -5,9 +6,9 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     slug: "hydrocarbon-production-allocation-software",
     vertical: "oil-gas",
     serviceId: "enterprise-platforms",
-    seoTitle: "Hydrocarbon Production Allocation Software | Deview",
+    seoTitle: "Hydrocarbon Allocation and Accounting Software | Deview",
     seoDescription:
-      "Custom hydrocarbon production allocation software: network model, well test and back-allocation methods, shrinkage and fuel, partner shares and reconciliation.",
+      "Hydrocarbon allocation and accounting software: how back-allocation works, four methods compared, and custom systems for well tests, partner shares and reporting.",
     kicker: "Enterprise platforms · Oil and gas",
     h1: "Hydrocarbon production allocation software",
     intro:
@@ -195,12 +196,17 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
         body: "The platform takes over daily and monthly allocation, with partner statements and regulator returns generated from it.",
       },
     ],
+    depth: ALLOCATION_DEPTH,
     proof: [
       { label: "EnerQuest: upstream production management pilot", href: "/case-studies/enerquest" },
       { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "Upstream production management system", href: "/solutions/upstream-production-management-system" },
     ],
     faqs: [
+      {
+        q: "What is an allocation factor?",
+        a: "The measured volume divided by the sum of the theoretical volumes of all contributing wells. A factor close to 1 means the well tests explain the measured production. A factor that drifts away from 1 points to old tests, unrecorded downtime or a meter problem.",
+      },
       {
         q: "Can partners trust and audit the allocation?",
         a: "That is the main design goal. The network, the methods, the factors and the order of deductions are stored as data with versions and approvals, so a partner or auditor can see how a number was reached and rerun it.",
@@ -228,7 +234,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
       { label: "Joint venture accounting and AFE management", href: "/solutions/joint-venture-accounting-and-afe-management" },
       { label: "Oil and gas software development", href: "/solutions/oil-and-gas-software" },
     ],
-    updated: "2026-10-15",
+    updated: "2026-12-24",
   },
   {
     slug: "exploration-data-management-system",
@@ -453,7 +459,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     assetId: "subsurface-data-readiness",
     related: [
       { label: "Engineering data and document management", href: "/solutions/engineering-data-and-document-management" },
-      { label: "Drilling and well operations reporting", href: "/solutions/drilling-and-well-operations-reporting" },
+      { label: "Drilling and workover report software", href: "/solutions/drilling-and-well-operations-reporting" },
       { label: "Oil and gas software development", href: "/solutions/oil-and-gas-software" },
     ],
     updated: "2026-10-15",
@@ -462,13 +468,13 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     slug: "drilling-and-well-operations-reporting",
     vertical: "oil-gas",
     serviceId: "enterprise-platforms",
-    seoTitle: "Drilling and Well Operations Reporting Software | Deview",
+    seoTitle: "Daily Drilling Report and Workover Report Software | Deview",
     seoDescription:
-      "Custom drilling and well operations reporting software: daily drilling reports, WITSML data flows, time and NPT analysis, cost tracking, well files and lessons.",
+      "Daily drilling report and workover report software: what each report records, data checks, WITSML, lost time and cost against AFE, in a system built for your rigs.",
     kicker: "Enterprise platforms · Oil and gas",
-    h1: "Drilling and well operations reporting software",
+    h1: "Drilling and workover report software",
     intro:
-      "We build custom drilling and well operations reporting software: daily drilling reports captured at the rig, WITSML data flows from service companies, time and non-productive time analysis, cost against AFE, and a well file that outlasts the rig move. Operations teams, partners and management see the same figures from one system, and you own the code.",
+      "We build custom drilling and workover report software: daily drilling reports captured at the rig, WITSML data flows from service companies, time and non-productive time analysis, cost against AFE, and a well file that outlasts the rig move. Operations teams, partners and management see the same figures from one system, and you own the code.",
     modules: [
       {
         title: "Well and wellbore register",
@@ -651,12 +657,18 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
         body: "More rigs, NPT analysis, lessons and the well file are added, with partner and regulator reports generated from the data.",
       },
     ],
+    depth: DRILLING_DEPTH,
     proof: [
+      { label: "EnerQuest: upstream production management pilot", href: "/case-studies/enerquest" },
       { label: "Oil and gas planning, engineering data and reporting systems", href: "/industries/oil-and-gas" },
       { label: "AgroPlatforma: Flutter field app", href: "/case-studies/agroplatforma" },
       { label: "Upstream production management system", href: "/solutions/upstream-production-management-system" },
     ],
     faqs: [
+      {
+        q: "Can the same system handle workover reports?",
+        a: "Yes. A workover is another job on a well that is already registered. It has its own form for equipment pulled and run, fluids and tests, and shares the time log, cost lines and approval with the daily drilling report.",
+      },
       {
         q: "Do you replace the service companies' own reporting?",
         a: "No. Service companies keep their systems. We receive their data in WITSML or agreed formats, validate it and bring it into the operator's well record.",
@@ -680,11 +692,12 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
       { label: "Exploration data management system", href: "/solutions/exploration-data-management-system" },
       { label: "Oil and gas field operations app", href: "/solutions/oil-field-operations-mobile-app" },
       { label: "Joint venture accounting and AFE management", href: "/solutions/joint-venture-accounting-and-afe-management" },
     ],
-    updated: "2026-10-15",
+    updated: "2026-12-24",
   },
   {
     slug: "asset-integrity-management-system",
@@ -909,6 +922,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
       { label: "Permit to work and HSE management system", href: "/solutions/permit-to-work-and-hse-management-system" },
       { label: "Engineering data and document management", href: "/solutions/engineering-data-and-document-management" },
       { label: "Oil and gas software development", href: "/solutions/oil-and-gas-software" },
@@ -1138,6 +1152,7 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
       { label: "Asset integrity management system", href: "/solutions/asset-integrity-management-system" },
       { label: "Oil and gas field operations app", href: "/solutions/oil-field-operations-mobile-app" },
       { label: "Oil and gas software development", href: "/solutions/oil-and-gas-software" },
@@ -1366,6 +1381,8 @@ export const OIL_GAS_OPS_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
+      { label: "Drilling and workover report software", href: "/solutions/drilling-and-well-operations-reporting" },
       { label: "Upstream production management system", href: "/solutions/upstream-production-management-system" },
       { label: "Permit to work and HSE management system", href: "/solutions/permit-to-work-and-hse-management-system" },
       { label: "Contractor and supplier portal", href: "/solutions/contractor-and-supplier-portal" },

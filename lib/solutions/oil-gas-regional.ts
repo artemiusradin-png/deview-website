@@ -1,3 +1,4 @@
+import { OFFLINE_DEPTH } from "./depth";
 import type { SolutionPage } from "./types";
 
 export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
@@ -181,6 +182,7 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
     ],
     assetId: "project-controls-requirements",
     related: [
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
       { label: "Middle East contractor portals", href: "/solutions/middle-east-oil-gas-contractor-portals" },
       { label: "Sovereign industrial AI for GCC energy", href: "/solutions/sovereign-industrial-ai-gcc-energy" },
     ],
@@ -367,6 +369,7 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
     ],
     assetId: "project-controls-requirements",
     related: [
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
       { label: "GCC oil and gas project controls", href: "/solutions/gcc-oil-gas-project-controls" },
       { label: "Sovereign industrial AI for GCC energy", href: "/solutions/sovereign-industrial-ai-gcc-energy" },
     ],
@@ -739,6 +742,8 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
     ],
     assetId: "project-controls-requirements",
     related: [
+      { label: "Oil and gas project controls software", href: "/solutions/oil-and-gas-project-controls-software" },
+      { label: "Hydrocarbon production allocation software", href: "/solutions/hydrocarbon-production-allocation-software" },
       { label: "Africa upstream production reporting", href: "/solutions/africa-upstream-production-reporting" },
       { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
     ],
@@ -898,6 +903,7 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Hydrocarbon production allocation software", href: "/solutions/hydrocarbon-production-allocation-software" },
       { label: "Africa oil and gas JV and AFE management", href: "/solutions/africa-oil-gas-jv-afe-management" },
       { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
     ],
@@ -908,9 +914,9 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
     slug: "offline-oilfield-operations-software",
     vertical: "oil-gas",
     serviceId: "enterprise-platforms",
-    seoTitle: "Offline Oilfield Operations Software Development | Deview",
+    seoTitle: "Oilfield Software with Offline Mode for Field Teams | Deview",
     seoDescription:
-      "Offline-first software for remote oilfield operations: edge database sync, conflict-free data replication, and disconnected mobile field inspections.",
+      "What offline mode means in oilfield software, how field data syncs, and seven tests to run before you accept an app. Custom offline systems for remote operations.",
     kicker: "Enterprise platforms · Oil and gas",
     h1: "Offline oilfield operations software",
     intro:
@@ -1056,7 +1062,10 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
         body: "Rolling out across all field teams with edge node management dashboarding, technician training workshops, and complete source code handover.",
       },
     ],
+    depth: OFFLINE_DEPTH,
     proof: [
+      { label: "EnerQuest: upstream production management pilot", href: "/case-studies/enerquest" },
+      { label: "AgroPlatforma: Flutter field app", href: "/case-studies/agroplatforma" },
       { label: "Oil and gas software", href: "/solutions/oil-and-gas-software" },
       { label: "Africa upstream production reporting", href: "/solutions/africa-upstream-production-reporting" },
     ],
@@ -1084,10 +1093,13 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
     ],
     assetId: "upstream-ops-spec",
     related: [
+      { label: "Oil and gas field operations app", href: "/solutions/oil-field-operations-mobile-app" },
+      { label: "Drilling and workover report software", href: "/solutions/drilling-and-well-operations-reporting" },
+      { label: "Offline-first production reporting: the architecture", href: "/insights/production-reporting-intermittent-connectivity" },
       { label: "Africa upstream production reporting", href: "/solutions/africa-upstream-production-reporting" },
       { label: "MENA asset integrity & HSE software", href: "/solutions/mena-asset-integrity-hse-software" },
     ],
-    updated: "2026-10-27",
+    updated: "2026-12-24",
   },
 
   {
@@ -1828,6 +1840,7 @@ export const OIL_GAS_REGIONAL_PAGES: SolutionPage[] = [
     ],
     assetId: "methane-mrv-readiness",
     related: [
+      { label: "Hydrocarbon production allocation software", href: "/solutions/hydrocarbon-production-allocation-software" },
       { label: "Africa upstream production reporting", href: "/solutions/africa-upstream-production-reporting" },
       { label: "MENA asset integrity & HSE software", href: "/solutions/mena-asset-integrity-hse-software" },
     ],

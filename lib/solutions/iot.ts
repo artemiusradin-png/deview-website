@@ -453,6 +453,8 @@ export const IOT_PAGES: SolutionPage[] = [
     ],
     assetId: "iot-hardware-integration-checklist",
     related: [
+      { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
+      { label: "Hydrocarbon production allocation software", href: "/solutions/hydrocarbon-production-allocation-software" },
       { label: "Manufacturing execution system development", href: "/solutions/manufacturing-execution-system-development" },
       { label: "CMMS and maintenance management software", href: "/solutions/cmms-and-maintenance-management-software" },
       { label: "Manufacturing software development", href: "/solutions/manufacturing-software" },

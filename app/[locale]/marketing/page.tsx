@@ -1,16 +1,21 @@
 import type { Viewport } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "@/components/SiteLink";
 import { MarketingContact } from "@/components/marketing/MarketingContact";
+import { MarketingFaq } from "@/components/marketing/MarketingFaq";
+import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { GrowingFilm, ProjectStage, RoundCursor } from "@/components/marketing/MarketingMotion";
 import styles from "@/components/marketing/marketing.module.css";
 import { T } from "@/lib/i18n/locale-context";
-import { pageMetadata } from "@/lib/i18n/server";
-import { MARKETING_PATH, MARKETING_PROJECTS, MARKETING_SERVICES, MARKETING_STARTS, MARQUEE_ROWS } from "@/lib/marketing";
+import { getTx, pageMetadata } from "@/lib/i18n/server";
+import { MARKETING_FAQ, MARKETING_PATH, MARKETING_PROJECTS, MARKETING_SERVICES, MARKETING_STARTS, MARQUEE_ROWS } from "@/lib/marketing";
 import { marketingFonts } from "@/lib/marketing-fonts";
-import { LEGAL_ENTITY, OFFICES, SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
+import { MARKETING_PAGES, marketingPagePath } from "@/lib/marketing-pages";
+import { SITE_URL } from "@/lib/seo";
+import { faqNode, graph, marketingNode } from "@/lib/structured-data";
 
 export const generateMetadata = pageMetadata(MARKETING_PATH, {
   title: "Deview Marketing: Storytelling, Filming, Content, SEO & GEO",
@@ -19,9 +24,13 @@ export const generateMetadata = pageMetadata(MARKETING_PATH, {
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#000000" };
 
-export default function MarketingPage() {
+export default async function MarketingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const tx = getTx(locale);
+  const servicePage = (group: string) => MARKETING_PAGES.find((page) => page.group === group);
   return (
     <div className={`${styles.brand} ${marketingFonts}`}>
+      <JsonLd data={graph(marketingNode, faqNode(`${SITE_URL}/${locale}${MARKETING_PATH}`, MARKETING_FAQ.map(({ q, a }) => ({ q: tx(q), a: tx(a) }))))} />
       <div className={styles.lines} aria-hidden="true"><span /><span /><span /><span /></div>
       <MarketingHeader />
       <main data-still="">
@@ -73,14 +82,17 @@ export default function MarketingPage() {
         <section id="services" className={styles.section} aria-labelledby="services-title">
           <h2 id="services-title" className={styles.heading}><T>What we do</T></h2>
           <div className={styles.groups}>
-          {MARKETING_SERVICES.map((group) => (
+          {MARKETING_SERVICES.map((group) => {
+            const page = servicePage(group.title);
+            return (
             <div key={group.title} className={styles.group}>
-              <h3><T>{group.title}</T></h3>
+              <h3>{page ? <Link href={`/en${marketingPagePath(page.slug)}`}><T>{group.title}</T></Link> : <T>{group.title}</T>}</h3>
               <ul>
                 {group.items.map((item) => <li key={item.name}><strong><T>{item.name}</T></strong><span><T>{item.line}</T></span></li>)}
               </ul>
             </div>
-          ))}
+            );
+          })}
           </div>
         </section>
 
@@ -99,20 +111,11 @@ export default function MarketingPage() {
           </ul>
         </section>
 
+        <MarketingFaq items={MARKETING_FAQ} />
+
         <MarketingContact />
       </main>
-      <footer className={styles.footer}>
-        <div>
-          <strong>Deview Marketing</strong>
-          <a href={`mailto:${SITE_INQUIRY_EMAIL}`}>{SITE_INQUIRY_EMAIL}</a>
-          <span>{OFFICES.map((office, index) => <span key={office.name}>{index ? " · " : ""}<T>{office.name}</T></span>)}</span>
-        </div>
-        <div>
-          <Link href="/en"><T>Deview software</T></Link>
-          <Link href="/en/privacy"><T>Privacy Policy</T></Link>
-          <span>© {new Date().getFullYear()} Deview · {LEGAL_ENTITY.name}</span>
-        </div>
-      </footer>
+      <MarketingFooter />
       <RoundCursor />
     </div>
   );

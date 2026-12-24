@@ -2,22 +2,27 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { JsonLd } from "@/components/JsonLd";
 import { MarketingContact } from "@/components/marketing/MarketingContact";
+import { MarketingFaq } from "@/components/marketing/MarketingFaq";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { GrowingFilm, ProjectStage, RoundCursor } from "@/components/marketing/MarketingMotion";
 import { WebsiteTour } from "@/components/marketing/WebsiteTour";
 import styles from "@/components/marketing/marketing.module.css";
 import { marketingFonts } from "@/lib/marketing-fonts";
-import { VIGNERONS_MARQUEE, VIGNERONS_MENU, VIGNERONS_PATH, VIGNERONS_PROJECTS, VIGNERONS_SERVICES, VIGNERONS_STEPS } from "@/lib/marketing-vignerons";
+import { VIGNERONS_FAQ, VIGNERONS_MARQUEE, VIGNERONS_MENU, VIGNERONS_PATH, VIGNERONS_PROJECTS, VIGNERONS_SERVICES, VIGNERONS_STEPS } from "@/lib/marketing-vignerons";
 import { SITE_URL, withSocialMetadata } from "@/lib/seo";
 import { SITE_INQUIRY_EMAIL } from "@/lib/site-contact";
+import { breadcrumbNode, faqNode, graph, marketingNode, MARKETING_ID } from "@/lib/structured-data";
 
-const title = "Sites internet et films pour vignerons | Deview Marketing";
+const title = "Création de site internet pour vignerons | Deview Marketing";
+const description = "Création de sites internet, films et photos pour vignerons et domaines viticoles. Recevez gratuitement une maquette de votre page d'accueil.";
+const url = `${SITE_URL}${VIGNERONS_PATH}`;
 
 export const metadata: Metadata = withSocialMetadata({
   title,
-  description: "Sites internet, films et photos pour les domaines viticoles. Recevez gratuitement une maquette de votre nouvelle page d'accueil.",
-  alternates: { canonical: `${SITE_URL}${VIGNERONS_PATH}` },
+  description,
+  alternates: { canonical: url },
   openGraph: {
     siteName: "Deview Marketing",
     locale: "fr_FR",
@@ -30,11 +35,28 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default function VigneronsPage() {
   return (
     <div className={`${styles.brand} ${marketingFonts}`}>
+      <JsonLd
+        data={graph(
+          {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            name: "Création de site internet pour vignerons",
+            serviceType: "Création de site internet",
+            description,
+            url,
+            audience: { "@type": "Audience", audienceType: "Vignerons et domaines viticoles" },
+            provider: { "@id": MARKETING_ID },
+          },
+          marketingNode,
+          faqNode(url, VIGNERONS_FAQ),
+          breadcrumbNode({ name: "Deview", url: `${SITE_URL}/en` }, { name: "Deview Marketing", url: `${SITE_URL}/en/marketing` }, { name: "Vignerons", url }),
+        )}
+      />
       <div className={styles.lines} aria-hidden="true"><span /><span /><span /><span /></div>
       <MarketingHeader home={VIGNERONS_PATH} menu={VIGNERONS_MENU} />
       <main data-still="">
         <section className={styles.hero}>
-          <p className={styles.kicker}>Sites internet, films et photos pour les vignerons</p>
+          <p className={styles.kicker}>Création de sites internet, films et photos pour les vignerons</p>
           <h1>Votre vin mérite un beau site</h1>
           <div className={styles.heroLinks}>
             <a href="#contact" className={`${styles.heroCta} ${styles.button}`}>Recevoir une maquette gratuite</a>
@@ -99,6 +121,8 @@ export default function VigneronsPage() {
           </ol>
         </section>
 
+        <MarketingFaq items={VIGNERONS_FAQ} />
+
         <MarketingContact
           title="Montrez-nous votre domaine"
           intro="Nous vous envoyons gratuitement une maquette de votre page d'accueil, sans engagement. Réponse sous 1 à 2 jours ouvrés."
@@ -112,6 +136,7 @@ export default function VigneronsPage() {
           <span>Königstraße 35, 70173 Stuttgart, Allemagne</span>
         </div>
         <div>
+          <Link href="/en/marketing">Deview Marketing (en anglais)</Link>
           <Link href="/en/privacy">Politique de confidentialité (en anglais)</Link>
           <span>© {new Date().getFullYear()} Deview Marketing</span>
         </div>

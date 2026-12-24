@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n/types";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 /** Search and link-preview crawlers always get the page they asked for, so every language can be indexed. */
-const CRAWLER = /bot|crawl|spider|slurp|facebookexternalhit|embedly|whatsapp|telegram|preview|lighthouse/i;
+const CRAWLER = /bot|crawl|spider|slurp|facebookexternalhit|embedly|whatsapp|telegram|preview|lighthouse|google-inspectiontool|chatgpt-user|perplexity-user|claude-user/i;
 
 /** Country of the visitor. `?country=DE` lets us check a language without travelling. */
 function detectCountry(request: NextRequest): string | null {

@@ -909,6 +909,7 @@ export const CLOUD_OTHERS_PAGES: SolutionPage[] = [
     ],
     assetId: "iot-hardware-integration-checklist",
     related: [
+      { label: "Offline oilfield operations software", href: "/solutions/offline-oilfield-operations-software" },
       { label: "Edge gateway and embedded software development", href: "/solutions/edge-gateway-and-embedded-software" },
       { label: "Industrial IoT and SCADA integration", href: "/solutions/industrial-iot-and-scada-integration" },
       { label: "Production historian integration", href: "/solutions/production-historian-integration" },

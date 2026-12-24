@@ -1451,6 +1451,27 @@ export const en = {
     subtitle: "If something isn’t here, ask us directly. We reply within 1–2 business days.",
     categories: [
       {
+        category: "About Deview",
+        items: [
+          {
+            q: "What is Deview?",
+            a: "Deview is a custom software development company. We design and build software, AI, data and cloud systems for financial and industrial companies, including lending, oil and gas, agriculture and manufacturing.",
+          },
+          {
+            q: "What services does Deview offer?",
+            a: "Deview offers five engineering services: digital product engineering, AI/ML engineering, data engineering, cloud and DevOps engineering, and enterprise platforms. Our marketing branch, Deview Marketing, covers storytelling, filming, content, web design, SEO and GEO.",
+          },
+          {
+            q: "Where is Deview based?",
+            a: "Deview has offices in Stuttgart, Vancouver, Edinburgh and Hong Kong, and works with clients across Europe, North America and Asia-Pacific.",
+          },
+          {
+            q: "Is Deview related to NAVER DEVIEW, deview.ai or Deview Studios?",
+            a: "No. NAVER DEVIEW is a developer conference in Korea, and deview.ai and Deview Studios are separate companies. Our website is deviewai.com.",
+          },
+        ],
+      },
+      {
         category: "Engagement & Process",
         items: [
           {
